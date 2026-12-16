@@ -62,6 +62,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 /* ---- Entrega: aviso de cola, diálogo, accesibilidad, proyectar, afiche ---- */
 .qnote{margin-top:14px;padding:12px 14px;border-radius:14px;background:#fff4cc;color:#5a4300;font-size:15px;line-height:1.4}
 .qnote .link{color:#5a4300}
+.slowb{min-height:52px;font-size:17px}
+.review{text-align:left;margin:0 0 18px}.review summary{cursor:pointer;font-weight:800;font-size:18px}.review ol{padding-left:1.3em;margin:12px 0 0}.review li{margin:0 0 12px;padding:8px 10px;border-radius:12px;display:grid;gap:2px}.review li.yes{background:#e7f8ee}.review li.nope{background:#ffeceb}.review li.pend{background:#f2f4fb}.rvq{font-weight:700}.rva,.rvr{font-size:15px}
+@media (prefers-color-scheme:dark){.review li.yes,.review li.nope,.review li.pend{color:#141a33}}
 .tab.aa{font-family:Fredoka,sans-serif;font-size:19px;padding:8px 14px}
 .foot{padding:26px 0 34px;text-align:center}
 .foot .link{font-size:15px}
@@ -390,9 +393,51 @@ const V={
  food:{n:'Food · comida',b:['pk','b12','b34'],t:w=>`I like ${w}.`,w:[['apple','🍎'],['banana','🍌'],['bread','🍞'],['milk','🥛'],['egg','🥚'],['cheese','🧀'],['pizza','🍕'],['rice','🍚'],['chicken','🍗'],['carrot','🥕'],['cake','🍰'],['grapes','🍇']]},
  clothes:{n:'Clothes · ropa',b:['b12','b34'],t:w=>`I like my ${w}.`,w:[['shirt','👕'],['pants','👖'],['dress','👗'],['shoes','👟'],['cap','🧢'],['socks','🧦'],['jacket','🧥'],['scarf','🧣']]},
  family:{n:'Family · familia',b:['b12','b34'],t:w=>`This is my ${w}.`,w:[['mother','👩'],['father','👨'],['baby','👶'],['grandmother','👵'],['grandfather','👴'],['sister','👧'],['brother','👦']]},
- weather:{n:'Weather · el tiempo',b:['b34'],t:w=>`It is ${w} today.`,w:[['sunny','☀️'],['rainy','🌧️'],['cloudy','☁️'],['snowy','❄️'],['windy','🌬️'],['stormy','⛈️']]}
+ weather:{n:'Weather · el tiempo',b:['b34'],t:w=>`It is ${w} today.`,w:[['sunny','☀️'],['rainy','🌧️'],['cloudy','☁️'],['snowy','❄️'],['windy','🌬️'],['stormy','⛈️']]},
+ feelings:{n:'Feelings · emociones',b:['pk','b12','b34'],t:w=>`I am ${w}.`,w:[['happy','😀'],['sad','😢'],['angry','😠'],['tired','😴'],['scared','😨'],['surprised','😮'],['sick','🤒'],['hungry','😋']]},
+ transport:{n:'Transport · medios de transporte',b:['pk','b12','b34'],t:w=>`I go by ${w}.`,w:[['bus','🚌'],['car','🚗'],['bike','🚲'],['train','🚆'],['plane','✈️'],['boat','⛵'],['taxi','🚕'],['motorbike','🏍️']]},
+ house:{n:'My house · la casa',b:['b12','b34'],t:w=>`There is ${an(w)} in my house.`,w:[['bed','🛏️'],['sofa','🛋️'],['door','🚪'],['window','🪟'],['lamp','💡'],['bathtub','🛁'],['toilet','🚽'],['key','🔑']]},
+ sports:{n:'Sports · deportes',b:['b12','b34'],t:w=>`I like ${w}.`,w:[['football','⚽'],['basketball','🏀'],['tennis','🎾'],['swimming','🏊'],['cycling','🚴'],['running','🏃'],['volleyball','🏐'],['skating','⛸️']]},
+ actions:{n:'Actions · acciones',b:['b12','b34'],t:w=>`I can ${w}.`,w:[['run','🏃'],['swim','🏊'],['dance','💃'],['sing','🎤'],['read','📖'],['write','✍️'],['climb','🧗'],['paint','🎨']]},
+ jobs:{n:'Jobs · profesiones',b:['b34'],t:w=>`I want to be ${an(w)}.`,w:[['doctor','🧑‍⚕️'],['teacher','🧑‍🏫'],['farmer','🧑‍🌾'],['cook','🧑‍🍳'],['pilot','🧑‍✈️'],['firefighter','🧑‍🚒'],['singer','🧑‍🎤'],['astronaut','🧑‍🚀']]}
 };
 const P=[
+ {id:'home',n:'My home · mi hogar',b:['b56'],
+  r:{text:'My name is Camila and I live in a small house in Valparaíso. There are two bedrooms, a living room, a kitchen and a bathroom. My bedroom is next to the bathroom. There is a big window in my bedroom, so I can see the sea. My favourite place is the kitchen because my grandmother cooks delicious food there.',
+   qs:[['Where does Camila live?','In Valparaíso','In Santiago','In Temuco'],['How many bedrooms are there?','Two','Three','One'],['What can she see from her window?','The sea','The mountains','A park'],['Why does she like the kitchen?','Her grandmother cooks there','It is very big','She watches TV there']]},
+  l:{lines:[['Mom','Pedro, where are your shoes?'],['Pedro','I think they are under the bed.'],['Mom','No, they aren\'t. And where is your bag?'],['Pedro','My bag is on the chair, next to the desk.'],['Mom','Oh, look! Your shoes are behind the door!']],
+   qs:[['Where is Pedro\'s bag?','On the chair','Under the bed','Behind the door'],['Where are the shoes?','Behind the door','Under the bed','On the desk'],['Who is looking for the shoes?','Pedro\'s mom','Pedro\'s teacher','Pedro\'s brother']]},
+  s:{read:['There are two bedrooms in my house.','The lamp is on the table.'],open:['What is your favourite room in your house?']}},
+ {id:'wildlife',n:'Wild animals · animales salvajes',b:['b56'],
+  r:{text:'The Andean condor is one of the biggest flying birds in the world. It lives in the mountains of Chile and other countries in South America. It is black and white and it can fly very high. Condors eat dead animals, so they help to keep nature clean. Today there aren\'t many condors, so we must protect them.',
+   qs:[['Where does the condor live?','In the mountains','In the sea','In the desert'],['What colours is the condor?','Black and white','Brown and yellow','Grey and blue'],['What do condors eat?','Dead animals','Fruit','Fish'],['Why must we protect condors?','There aren\'t many condors','They are dangerous','They are very small']]},
+  l:{lines:[['','Welcome to the zoo! On your left you can see the elephants. They are the biggest animals here. Next to them are the monkeys. They are very funny and they love bananas. On your right is the penguin house. Penguins can\'t fly, but they can swim very fast.']],
+   qs:[['Which animals are the biggest at the zoo?','The elephants','The monkeys','The penguins'],['What do the monkeys love?','Bananas','Fish','Leaves'],['What can penguins do?','Swim very fast','Fly very high','Climb trees']]},
+  s:{read:['An elephant is bigger than a dog.','Penguins can swim, but they can\'t fly.'],open:['What is your favourite animal and why?']}},
+ {id:'seasons',n:'Weather and seasons · estaciones',b:['b56'],
+  r:{text:'In Chile, summer is in December, January and February. It is hot and sunny, and many families go to the beach. Winter is in June, July and August. In the south it is cold and rainy, and sometimes it snows in the mountains. My favourite season is spring because there are flowers everywhere and it is warm.',
+   qs:[['When is summer in Chile?','December, January and February','June, July and August','March, April and May'],['What is winter like in the south?','Cold and rainy','Hot and sunny','Warm and dry'],['Where does it sometimes snow?','In the mountains','At the beach','In the city'],['Why is spring the writer\'s favourite season?','There are flowers and it is warm','It snows a lot','There is no school']]},
+  l:{lines:[['','Good morning! Here is the weather for today. In the north it is sunny and hot, with thirty degrees. In Santiago it is cloudy in the morning, but sunny in the afternoon. In the south it is rainy and windy, so take your umbrella and your jacket!']],
+   qs:[['What is the weather like in the north?','Sunny and hot','Rainy','Snowy'],['What is the weather like in Santiago in the morning?','Cloudy','Sunny','Windy'],['What should people in the south take?','An umbrella and a jacket','Sunglasses','A swimsuit']]},
+  s:{read:['It is cold and rainy in winter.','In summer I go to the beach.'],open:['What is your favourite season and why?']}},
+ {id:'celebrations',n:'Celebrations · celebraciones',b:['b56','b78'],
+  r:{text:'Fiestas Patrias is a big celebration in Chile. It is on the 18th and 19th of September. People go to fondas, eat empanadas and dance the cueca. Children fly kites in the parks. Many families have a barbecue with their friends and relatives. Schools also celebrate with dances and traditional games.',
+   qs:[['When is Fiestas Patrias?','In September','In December','In March'],['What do people eat?','Empanadas','Pizza','Sushi'],['What do children do in the parks?','They fly kites','They swim','They ride horses'],['How do schools celebrate?','With dances and traditional games','With a long holiday','With exams']]},
+  l:{lines:[['Tom','Hi Ana! What are you doing for your birthday?'],['Ana','I\'m having a party at my house on Saturday.'],['Tom','Cool! What time does it start?'],['Ana','At four o\'clock. There will be a cake and lots of games.'],['Tom','Great! I\'ll bring a present.']],
+   qs:[['When is Ana\'s party?','On Saturday','On Sunday','On Friday'],['Where is the party?','At Ana\'s house','At school','At the park'],['What time does it start?','At four o\'clock','At five o\'clock','At three o\'clock']]},
+  s:{read:['My birthday is in May.','We eat empanadas in September.'],open:['How do you celebrate your birthday?']}},
+ {id:'future',n:'Jobs and future plans · el futuro',b:['b78'],
+  r:{text:'Martina is fourteen and she wants to be a vet when she grows up. She loves animals and she has two dogs and a cat. Next year she is going to volunteer at an animal shelter on Saturdays. Her brother Lucas wants to be an engineer because he likes maths and building things. He is going to study at a university in Concepción.',
+   qs:[['What does Martina want to be?','A vet','A teacher','An engineer'],['What is she going to do next year?','Volunteer at an animal shelter','Travel abroad','Buy a dog'],['Why does Lucas want to be an engineer?','He likes maths and building things','He loves animals','He wants to travel'],['Where is Lucas going to study?','In Concepción','In Santiago','In Arica']]},
+  l:{lines:[['Interviewer','So, Daniela, what do you do?'],['Daniela','I\'m a nurse. I work at a hospital in Santiago.'],['Interviewer','What do you like about your job?'],['Daniela','I like helping people. But I work at night, and that is difficult.'],['Interviewer','What are your plans for the future?'],['Daniela','I\'m going to study to become a doctor.']],
+   qs:[['What is Daniela\'s job?','A nurse','A doctor','A teacher'],['What does she like about her job?','Helping people','Working at night','Driving to work'],['What is she going to do in the future?','Study to become a doctor','Move to another city','Stop working']]},
+  s:{read:['I want to be a scientist when I grow up.','Next year I am going to learn to play the guitar.'],open:['What do you want to be in the future and why?']}},
+ {id:'media',n:'Music, films and series · entretención',b:['b78'],
+  r:{text:'Last month our class did a survey about free time. Most students said they listen to music every day, especially pop and reggaeton. Eighteen students watch series on their phones, but only five read books for fun. The most popular film was an animated movie about a family of musicians. Our teacher was surprised that nobody listens to the radio anymore.',
+   qs:[['What did the class do last month?','A survey about free time','A music concert','A film festival'],['What do most students do every day?','Listen to music','Read books','Watch the news'],['How many students read books for fun?','Five','Eighteen','Nobody'],['What surprised the teacher?','Nobody listens to the radio','Everybody reads books','Students don\'t like music']]},
+  l:{lines:[['Sara','Have you seen the new superhero film?'],['Leo','Yes, I saw it on Sunday. It was amazing!'],['Sara','Really? I want to see it this weekend.'],['Leo','You should. The special effects are fantastic, but it\'s very long. It lasts three hours!'],['Sara','Wow! I\'ll take some popcorn then.']],
+   qs:[['When did Leo see the film?','On Sunday','On Saturday','Yesterday'],['What did Leo think of the film?','It was amazing','It was boring','It was scary'],['How long is the film?','Three hours','Two hours','One hour']]},
+  s:{read:['I listen to music every day.','My favourite film is a comedy.'],open:['What kind of music or films do you like?']}},
  {id:'routine',n:'Daily routines · rutinas',b:['b56','b78'],
   r:{text:'Tom gets up at seven o\'clock. He has breakfast with his sister. They eat bread and drink milk. He goes to school by bus. After school, he plays football in the park. He goes to bed at nine o\'clock.',
    qs:[['What time does Tom get up?','At seven o\'clock','At nine o\'clock','At eight o\'clock'],['How does Tom go to school?','By bus','By bike','On foot'],['What does Tom do after school?','He plays football','He watches TV','He reads a book'],['What time does he go to bed?','At nine o\'clock','At seven o\'clock','At ten o\'clock']]},
@@ -511,8 +556,11 @@ function makeDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecogn
  stop(){try{r&&r.stop()}catch(x){}return Promise.resolve()}}}
 const dict=makeDict();
 const canRec=!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder);
+/* Elige las voces en inglés más naturales disponibles en el equipo */
+function enVoices(){const sc=v=>(/natural|neural|online|premium|enhanced/i.test(v.name)?4:0)+(/google/i.test(v.name)?3:0)+(/samantha|jenny|aria|ava|zira|libby|sonia|emma|guy|ryan/i.test(v.name)?2:0)+(/en[-_]US/i.test(v.lang)?1:/en[-_]GB/i.test(v.lang)?.6:0);
+ return speechSynthesis.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang)).sort((a,b)=>sc(b)-sc(a))}
 function speak(lines,rate){if(!('speechSynthesis' in window))return toast('Este navegador no puede reproducir audio.');
- const who=[...new Set(lines.map(l=>l[0]).filter(Boolean))],vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+ const who=[...new Set(lines.map(l=>l[0]).filter(Boolean))],vs=enVoices();rate=(rate||.9)*(window.A11Y?.slow?.78:1);
  speechSynthesis.cancel();lines.forEach(([sp,t])=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=rate;if(vs.length)u.voice=who.length>1?vs[who.indexOf(sp)%vs.length]:vs[0];speechSynthesis.speak(u)})}
 function sayES(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-CL';const v=speechSynthesis.getVoices().find(v=>/^es/i.test(v.lang));if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)}
 const blobB64=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(b)});
@@ -585,6 +633,10 @@ function render(){setTabs();chip();if(mode==='s')renderS();else renderT();window
 /* ---------- Estudiantes ---------- */
 function classBox(){const c=PL?.cls;if(!c)return'';const p=Math.min(100,Math.round(c.progress/c.goal*100));
  return `<div class="clbox"><p style="margin:0"><b>${esc(c.name)}</b> · meta del curso esta semana</p>${bar('Curso',p)}${c.mission&&!c.missionDone?`<button class="btn3" data-act="mission">Misión: ${esc(c.mission.title)} · +10</button>`:c.mission?'<p class="ok" style="margin:0">¡Misión cumplida esta semana!</p>':''}</div>`}
+function reviewHTML(ans){if(!ans?.length)return'';
+ return `<details class="review card"><summary>Ver mis respuestas</summary><ol>${ans.map(a=>{const pend=a.score==null,ok=!pend&&a.score>=(a.max||1),part=!pend&&!ok&&a.score>0;
+  return `<li class="${pend?'pend':ok?'yes':'nope'}"><span class="rvq">${esc(SK[a.sk]||'')} · ${esc(a.q||'')}</span><span class="rva">${a.sk==='speaking'?(a.tr?'Dijiste: “'+esc(a.tr)+'”':''):a.given?'Tu respuesta: '+esc(a.given):''}</span>
+  <span class="rvr">${pend?'Tu profesora la revisará.':ok?'✓ ¡Bien!':(part?'Casi. ':'✗ ')+(a.right&&a.sk!=='speaking'?'Correcta: <b>'+esc(a.right)+'</b>':a.sk==='speaking'?'Sigue practicando la pronunciación.':'')}</span></li>`}).join('')}</ol></details>`}
 function qNote(){const q=qGet();if(!q.length)return'';const e=q.filter(x=>x.err).length;
  return `<div class="qnote" role="status"><b>${q.length===1?'Hay 1 evaluación guardada':'Hay '+q.length+' evaluaciones guardadas'} en este equipo</b> esperando internet${e?` (${e} con problema)`:''}. Se envían solas al volver la conexión. <button class="link" data-act="qsend">Enviar ahora</button></div>`}
 function homeHTML(){
@@ -641,7 +693,7 @@ function renderS(){
  if(S.step==='done'){const sc=calc(S.ans);
   app.innerHTML=`<section class="hero"><div class="wrap" style="grid-template-columns:1fr"><div class="panel center" style="margin:0 auto">
   <div class="done">Great job!</div><p style="font-size:20px">Terminaste, ${esc(S.name)}. ${S.preview?'(Vista previa, no se guardó.)':S.saved===true?'Tus respuestas llegaron a tu profesora.':S.saved==='queued'?'No hay internet en este momento. Tus respuestas quedaron guardadas en este equipo y se enviarán solas cuando vuelva la conexión. Ya puedes terminar.':S.saved===false?'No se pudieron guardar las respuestas. Avísale a tu profesora.':'Enviando tus respuestas… no cierres la página.'}</p>
-  ${ev.showScore?`<div class="card" style="text-align:left;margin:18px 0">${SKS.filter(k=>sc[k]&&sc[k].max).map(k=>bar(SK[k],pct(sc[k]))).join('')}</div>`:''}
+  ${ev.showScore?`<div class="card" style="text-align:left;margin:18px 0">${SKS.filter(k=>sc[k]&&sc[k].max).map(k=>bar(SK[k],pct(sc[k]))).join('')}</div>${reviewHTML(S.ans)}`:''}
   ${S.saved===false?'<button class="btn3 big" data-act="resend">Intentar enviar otra vez</button> ':''}<button class="btn big" data-act="home" ${S.saved==null&&!S.preview?'disabled':''}>Terminar</button></div></div></section>`;return}
  renderItem();
 }
@@ -673,7 +725,7 @@ function renderItem(){
  let h=`<section class="sec qsec sk-${it.sk}"><div class="wrap panel"><div class="row" style="justify-content:space-between">${skChip(it.sk,` · ${k}/${same.length}`)}${it.rev?' <span class="chip c">Repaso</span>':''}${S.practice&&PL?`<span class="chip y" id="ptsChip">${COIN} +<b id="pts">${S.pts}</b></span>`:`<span class="note">Pregunta ${S.i+1} de ${n}</span>`}</div>
  <div class="bar" style="margin:12px 0 20px"><b style="width:${S.i/n*100}%"></b></div><h2 style="font-size:26px;margin-bottom:4px">${en}</h2><p style="margin:0 0 12px"><button class="link ines" data-act="ins">${SPK} ${es}</button></p>`;
  if(it.passage)h+=`<div class="passage">${esc(it.passage)}</div>${S.sup?`<p><button class="btn2 small" data-act="readp">${SPK} Escuchar el texto</button></p>`:''}`;
- if(it.audio)h+=`<p><button class="play" data-act="play">${SPK} Listen</button></p><p class="note">Puedes escuchar las veces que necesites.</p>`;
+ if(it.audio)h+=`<p class="row"><button class="play" data-act="play">${SPK} Listen</button><button class="btn2 slowb" data-act="playslow" aria-label="Escuchar más lento"><span aria-hidden="true">🐢</span> Más lento</button></p><p class="note">Puedes escuchar las veces que necesites.</p>`;
  if(it.kind==='pic'&&it.show)h+=`<div class="word">${esc(it.show)}</div>`;
  if(it.kind==='pic')h+=`<div class="pics">${it.opts.map((o,i)=>`<button class="pic" data-act="pick" data-i="${i}" aria-label="Opción ${i+1}">${picHTML(o.pic)}</button>`).join('')}</div>`;
  if(it.kind==='letter')h+=`<div class="center" style="margin:6px 0 10px">${picHTML(it.pic)}</div><div class="pics">${it.opts.map((o,i)=>`<button class="pic" data-act="pick" data-i="${i}"><span class="letter">${esc(o.label.toUpperCase()+o.label)}</span></button>`).join('')}</div>`;
@@ -827,7 +879,7 @@ function renderT(){
  <h3 style="margin-top:12px;font-size:22px">${esc(e.title)}</h3><p style="margin:0 0 8px">${esc(e.course)}${e.sec?' '+esc(e.sec):''} · ${COUNTS[e.id]||0} respuestas${e.oa?`<br><span class="note">${esc(e.oa)}</span>`:''}${e.shared?'<br><span class="note">Compartida en el banco</span>':''}${e.openAt||e.closeAt?`<br><span class="note">${e.openAt?'Abre '+fdt(e.openAt):''}${e.openAt&&e.closeAt?' · ':''}${e.closeAt?'Cierra '+fdt(e.closeAt):''}</span>`:''}</p>
  <div class="row" style="margin-bottom:12px">${SKS.filter(k=>e.skills?.[k]).map(k=>skChip(k)).join('')}</div>
  <div class="row"><button class="btn small" data-act="res" data-id="${esc(e.id)}">Resultados</button><button class="btn2 small" data-act="edit" data-id="${esc(e.id)}">Editar</button>
- <button class="btn2 small" data-act="prev" data-id="${esc(e.id)}">Probar</button><button class="btn2 small" data-act="proj" data-id="${esc(e.id)}" title="Practicar todos juntos con el data, en letra grande">Proyectar</button><button class="btn2 small" data-act="qr" data-id="${esc(e.id)}">Afiche QR</button><button class="btn2 small" data-act="print" data-id="${esc(e.id)}">Imprimir</button><button class="btn2 small" data-act="toggle" data-id="${esc(e.id)}">${e.open?'Cerrar':'Abrir'}</button>
+ <button class="btn2 small" data-act="prev" data-id="${esc(e.id)}">Probar</button><button class="btn2 small" data-act="proj" data-id="${esc(e.id)}" title="Practicar todos juntos con el data, en letra grande">Proyectar</button><button class="btn2 small" data-act="qr" data-id="${esc(e.id)}">Afiche QR</button><button class="btn2 small" data-act="print" data-id="${esc(e.id)}">Imprimir</button><button class="btn2 small" data-act="dup" data-id="${esc(e.id)}" title="Copia para otro curso o sección">Duplicar</button><button class="btn2 small" data-act="toggle" data-id="${esc(e.id)}">${e.open?'Cerrar':'Abrir'}</button>
  <button class="btn2 small" data-act="del" data-id="${esc(e.id)}">${T.del===e.id?'¿Seguro? Eliminar':'Eliminar'}</button></div></article>`).join('')}</div>`}
  <div class="card" style="margin-top:24px"><h3>Privacidad</h3><p class="note">La app guarda en tu Drive nombres, respuestas y grabaciones de voz de estudiantes. Informa a los apoderados antes de usarla y borra los audios cuando ya no los necesites (botón “Borrar audios” en Resultados).</p><div class="row"><button class="btn2 small" data-act="consent">Copiar aviso para apoderados</button><button class="btn2 small" data-act="tview" data-k="aviso">Imprimir aviso para apoderados</button><button class="btn2 small" data-act="weekly" aria-pressed="${WEEKLY}">Resumen semanal por correo: ${WEEKLY?'activado':'desactivado'}</button></div></div>
  <p class="note" style="margin-top:18px">Los estudiantes entran con el link de la app, sin cuenta, y escriben el código de la evaluación.</p></div></section>`;
@@ -1068,6 +1120,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if
   return answer({sk:'writing',q:describe(it),given:v,score:null,max:2})}
  if(a==='go'){S.step='q';return renderS()}
  if(a==='play'){const bd=bandOf(S.ev.course);return speak(S.items[S.i].audio,bd==='pk'||bd==='b12'?.8:.95)}
+ if(a==='playslow')return speak(S.items[S.i].audio,.6);
  if(a==='playq')return speak([['',S.items[S.i].q]],.9);
  if(a==='pick'){const it=S.items[S.i],o=it.opts[+b.dataset.i],rec={sk:it.sk,q:describe(it),given:o.label,right:it.right,score:o.ok?1:0,max:1};
   if(!S.practice)return answer(rec);if(S.pending)return;S.pending=rec;
@@ -1165,12 +1218,18 @@ const TPL=[
  ['5° básico','Daily routines',['routine'],'rlsw'],['5° básico','Food and healthy habits',['healthy'],'rlsw'],
  ['6° básico','Places in town',['town'],'rlsw'],['6° básico','Free time and hobbies',['freetime'],'rlsw'],
  ['7° básico','Past holidays (past simple)',['holidays'],'rlsw'],['7° básico','Technology and screens',['technology'],'rlsw'],
- ['8° básico','The environment',['environment'],'rlsw'],['8° básico','Free time and technology',['freetime','technology'],'rlsw']
+ ['8° básico','The environment',['environment'],'rlsw'],['8° básico','Free time and technology',['freetime','technology'],'rlsw'],
+ ['Pre-kínder','Feelings and transport',['feelings','transport'],'rls'],['Kínder','Feelings and animals',['feelings','animals'],'rls'],
+ ['1° básico','My house and my feelings',['house','feelings'],'rlsw'],['2° básico','Sports and actions',['sports','actions'],'rlsw'],
+ ['3° básico','Transport and my house',['transport','house'],'rlsw'],['4° básico','Jobs and actions',['jobs','actions'],'rlsw'],
+ ['5° básico','My home',['home'],'rlsw'],['5° básico','Weather and seasons',['seasons'],'rlsw'],
+ ['6° básico','Wild animals',['wildlife'],'rlsw'],['6° básico','Celebrations',['celebrations'],'rlsw'],
+ ['7° básico','Jobs and future plans',['future'],'rlsw'],['8° básico','Music, films and series',['media'],'rlsw']
 ].map(([course,title,topics,sk])=>({course,title,topics,sk}));
 function tplData(t){return{title:t.title,course:t.course,sec:'',oa:'Contenidos: '+t.topics.map(x=>topicName(x).split(' · ')[0]).join(', '),shared:false,per:bandOf(t.course)==='pk'?4:5,
  skills:{reading:t.sk.includes('r'),listening:t.sk.includes('l'),speaking:t.sk.includes('s'),writing:t.sk.includes('w')},topics:[...t.topics],custom:[],roster:[],showScore:false,open:true,ex:.6}}
 function demoData(){return{...tplData(TPL[8]),id:'',title:'DEMO – Animals and Food',per:3,showScore:true,oa:'Evaluación de ejemplo para conocer la app. Puedes borrarla cuando quieras.'}}
-function renderTpl(){const f=T.course||'',list=TPL.map((t,i)=>({...t,i})).filter(t=>!f||t.course===f);
+function renderTpl(){const f=T.course||'',list=TPL.map((t,i)=>({...t,i})).filter(t=>!f||t.course===f).sort((a,b)=>COURSES.indexOf(a.course)-COURSES.indexOf(b.course)||a.i-b.i);
  app.innerHTML=thead('Plantillas listas','Evaluaciones armadas por curso con el banco de la app. Elige una, revísala y guárdala: puedes cambiar todo antes.','tpl')+`<section class="sec"><div class="wrap">
  <div class="card tdemo"><div><h3 style="margin:0">¿Primera vez?</h3><p style="margin:4px 0 0">Crea la evaluación de ejemplo (3° básico, 3 preguntas por habilidad) y pruébala como estudiante.</p></div><button class="btn3" data-act="demo">Crear evaluación de ejemplo</button></div>
  <div class="row" style="margin:18px 0 12px"><label for="tp_course"><b>Curso</b></label><select class="f" id="tp_course" style="max-width:260px"><option value="">Todos</option>${COURSES.map(c=>`<option ${c===f?'selected':''}>${c}</option>`).join('')}</select></div>
@@ -1220,13 +1279,14 @@ function openReport(){openDlg(`<h2 id="dlgT">¿Algo no funciona o tienes una ide
  <label class="l" for="rp_e">Tu correo <span class="note">(opcional, para responderte)</span></label><input class="f" id="rp_e" type="email" autocomplete="email" value="${esc(TE?.email||'')}">
  <p class="err" id="rp_err"></p><p class="row"><button class="btn" data-dlg="rsend">Enviar</button><button class="btn2" data-dlg="close">Cancelar</button></p>`)}
 /* Accesibilidad */
-let A11Y={size:0,font:false,contrast:false,calm:false};try{A11Y={...A11Y,...JSON.parse(LS.get('ec_a11y')||'{}')}}catch(e){}
+let A11Y={size:0,font:false,contrast:false,calm:false,slow:false};window.A11Y=A11Y;try{A11Y={...A11Y,...JSON.parse(LS.get('ec_a11y')||'{}')};window.A11Y=A11Y}catch(e){}
 function applyA11y(){const h=document.documentElement;h.classList.toggle('a-s1',A11Y.size===1);h.classList.toggle('a-s2',A11Y.size===2);h.classList.toggle('a-font',!!A11Y.font);h.classList.toggle('a-contrast',!!A11Y.contrast);h.classList.toggle('a-calm',!!A11Y.calm);
  if(A11Y.font&&!$('#fontA')){const l=document.createElement('link');l.id='fontA';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap';document.head.appendChild(l)}}
 function a11yHTML(){const o=(k,v,t)=>`<button class="btn2 small" data-dlg="a11y" data-k="${k}" data-v="${v}" aria-pressed="${A11Y[k]===v}">${t}</button>`;
  return `<h2 id="dlgT">Opciones de lectura</h2><p class="note" style="margin-top:0">Se guardan en este equipo.</p><label class="l">Tamaño de letra</label><div class="row">${o('size',0,'Normal')}${o('size',1,'Grande')}${o('size',2,'Muy grande')}</div>
  <label class="l">Letra fácil de leer</label><div class="row">${o('font',false,'No')}${o('font',true,'Sí')}</div>
  <label class="l">Más contraste</label><div class="row">${o('contrast',false,'No')}${o('contrast',true,'Sí')}</div>
+ <label class="l">Voz en inglés</label><div class="row">${o('slow',false,'Normal')}${o('slow',true,'Más lenta')}</div><button class="link" data-dlg="vtest">Probar la voz</button>
  <label class="l">Sin animaciones</label><div class="row">${o('calm',false,'No')}${o('calm',true,'Sí')}</div>
  <p class="row" style="margin-top:20px"><button class="btn" data-dlg="close">Listo</button></p>`}
 /* Pantalla grande para proyectar */
@@ -1240,6 +1300,8 @@ const EXTRA_ACT={
  cpurl:async b=>{try{await navigator.clipboard.writeText(b.dataset.u);toast('Link copiado')}catch(x){toast('No se pudo copiar')}},
  xlsx:()=>{const ev=EVALS.find(x=>x.id===T.id);if(ev)exportRes(ev)},
  xlsxp:()=>exportProg(),
+ dup:async(b,id)=>{const ev=EVALS.find(x=>x.id===id);if(!ev)return;b.disabled=true;const c=JSON.parse(JSON.stringify(ev));const data={id:'',title:(c.title+' (copia)').slice(0,120),course:c.course,sec:c.sec||'',per:c.per||5,skills:c.skills,topics:c.topics||[],custom:c.custom||[],roster:[],showScore:!!c.showScore,open:false,oa:c.oa||'',shared:false,ex:+c.ex||.6,openAt:'',closeAt:''};
+  try{setList(await run('saveEval',TE.email,TE.pin,JSON.stringify(data)));renderT();toast('Copia creada (cerrada). Edítala para cambiar curso, sección o lista.')}catch(x){toast(errMsg(x));b.disabled=false}},
  tpluse:b=>{T={v:'edit',ai:null,d:tplData(TPL[+b.dataset.i])};renderT();window.scrollTo(0,0);toast('Revisa la plantilla y toca Guardar')},
  demo:async b=>{b.disabled=true;b.textContent='Creando…';try{setList(await run('saveEval',TE.email,TE.pin,JSON.stringify(demoData())));T={v:'list'};renderT();window.scrollTo(0,0);toast('¡Lista! Toca “Probar” para verla como estudiante.')}catch(x){toast(errMsg(x));b.disabled=false;b.textContent='Crear evaluación de ejemplo'}}
 };
@@ -1249,6 +1311,7 @@ $('#a11yBtn').onclick=()=>openDlg(a11yHTML());
 $('#repBtn').onclick=openReport;
 $('#dlg').addEventListener('click',async e=>{const d=$('#dlg');if(e.target===d)return closeDlg();const b=e.target.closest('[data-dlg]');if(!b)return;const a=b.dataset.dlg;
  if(a==='close')return closeDlg();
+ if(a==='vtest')return speak([['','Hello! Let\'s practice English together.']],.9);
  if(a==='a11y'){A11Y[b.dataset.k]=JSON.parse(b.dataset.v);LS.set('ec_a11y',JSON.stringify(A11Y));applyA11y();$('#dlgB').innerHTML=a11yHTML();return}
  if(a==='rsend'){const t=$('#rp_t').value.trim(),em=$('#rp_e').value.trim(),er=$('#rp_err');if(t.length<5){er.textContent='Cuéntanos un poco más.';return}
   const ctx=(mode==='t'?'Profesora · '+(T.v||''):'Estudiante · '+(S?.step||'inicio'))+(S?.ev?.code?' · código '+S.ev.code:'')+' · '+navigator.userAgent.slice(0,200);
