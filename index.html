@@ -36,6 +36,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div class="brand"><i aria-hidden="true"></i>English Check</div>
 <button class="tab" id="instBtn" hidden>Instalar app</button>
 <button class="pchip" id="plChip" hidden aria-label="Mi avatar"></button>
+<button class="tab aa" id="a11yBtn" aria-label="Opciones de lectura: tamaño de letra, letra fácil, contraste" title="Opciones de lectura">Aa</button>
 <button class="tab" id="tabS" aria-pressed="true">Estudiantes</button>
 <button class="tab" id="tabT" aria-pressed="false">Profesoras</button>
 </div></header>
@@ -57,7 +58,48 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .sec{padding:30px 0 60px}
 .note{color:var(--mut);font-size:14px}
 </style>
+<style>
+/* ---- Entrega: aviso de cola, diálogo, accesibilidad, proyectar, afiche ---- */
+.qnote{margin-top:14px;padding:12px 14px;border-radius:14px;background:#fff4cc;color:#5a4300;font-size:15px;line-height:1.4}
+.qnote .link{color:#5a4300}
+.tab.aa{font-family:Fredoka,sans-serif;font-size:19px;padding:8px 14px}
+.foot{padding:26px 0 34px;text-align:center}
+.foot .link{font-size:15px}
+dialog#dlg{border:0;border-radius:22px;padding:26px;max-width:min(560px,92vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 24px 70px #0005}
+dialog#dlg::backdrop{background:#141a3377}
+dialog#dlg textarea{width:100%;resize:vertical}
+.projx{position:fixed;right:16px;bottom:16px;z-index:60;background:#141a33;color:#fff;border-radius:999px;box-shadow:0 6px 20px #0003;min-height:52px;padding:12px 22px}
+.projx[hidden]{display:none}
+html.a-s1 #app{zoom:1.15}html.a-s2 #app{zoom:1.32}
+html.proj #app{zoom:1.55}html.proj #ptsChip{display:none}html.proj header.top,html.proj .foot{display:none}
+html.a-font body,html.a-font h1,html.a-font h2,html.a-font h3,html.a-font button,html.a-font input,html.a-font textarea,html.a-font select{font-family:'Atkinson Hyperlegible',Verdana,sans-serif!important;letter-spacing:.02em}
+html.a-contrast{--mut:var(--ink)}html.a-contrast .card,html.a-contrast .btn2,html.a-contrast .opt{border:2px solid var(--ink)!important}html.a-contrast .note{color:var(--ink)!important}
+html.a-calm *,html.a-calm *::before,html.a-calm *::after{animation:none!important;transition:none!important}html.a-calm .confetti{display:none}
+.tdemo{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff4cc;color:#3d2e00}
+.hsteps{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.hsteps li{display:flex;gap:14px;align-items:flex-start}
+.hn{flex:none;width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:600 20px Fredoka,sans-serif}
+.tips{padding-left:1.2em;margin:0}.tips li{margin-bottom:8px}
+.poster{border:4px solid #141a33;border-radius:28px;padding:36px;background:#fff;color:#141a33;text-align:center;max-width:860px;margin:0 auto 14px}
+.pbrand{font:600 26px Fredoka,sans-serif;display:inline-flex;align-items:center;gap:10px}
+.pbrand i{width:34px;height:34px;border-radius:10px;background:#ffd23f;position:relative;display:inline-block}
+.pbrand i::after{content:"";position:absolute;inset:9px 7px 11px;border-radius:6px;background:#2f5bea}
+.poster h1{font-size:clamp(32px,5vw,52px);margin:14px 0 6px;color:#141a33}
+.psub{font-size:20px;margin:0 0 24px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px;align-items:center;text-align:left}
+.qrbox{max-width:320px;width:100%;justify-self:center;text-align:center}.qrbox svg{width:100%;height:auto;display:block}
+.psteps{font-size:21px;padding-left:1.3em;margin:0}.psteps li{margin:0 0 18px}
+.purl{font-weight:800;color:#2f5bea;word-break:break-all;font-size:18px}
+.pcode{display:block;font:600 54px Fredoka,sans-serif;letter-spacing:.2em;color:#2f5bea;line-height:1.2}
+.aviso{max-width:780px;margin:0 auto;background:#fff;color:#141a33;border-radius:18px;padding:34px;font-size:16px;box-shadow:0 2px 0 var(--line)}
+.cut{border-top:2px dashed #999;margin-top:28px;padding-top:12px}
+@media(max-width:700px){.pgrid{grid-template-columns:1fr}.poster{padding:22px}}
+@media print{.foot,.projx,#dlg{display:none!important}.poster{border-width:3px;page-break-inside:avoid;margin:0 auto}.aviso{box-shadow:none;padding:0}html.proj #app,html.a-s1 #app,html.a-s2 #app{zoom:1}}
+</style>
+<button class="projx" id="projX" hidden>Salir de pantalla grande</button>
+<dialog id="dlg" aria-labelledby="dlgT"><div id="dlgB"></div></dialog>
 <main id="app"><section class="hero"><div class="wrap"><h1 style="padding:40px 0">Hello! Let's practice English.</h1></div></section></main>
+<footer class="foot noprint"><div class="wrap"><button class="link" id="repBtn">¿Algo no funciona o tienes una idea? Avísanos</button></div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <style>
 .panel{max-width:860px;margin:0 auto}
@@ -448,9 +490,11 @@ const autoScore=r=>r>=.85?2:r>=.5?1:0;
 const API_URL='https://script.google.com/macros/s/AKfycbyt6gnQXLf53gAgjG5-m4zlmObXHnr-0_OptOeeq4B7ocqLxdWB63R-DwW6YUUfnyu3/exec';
 const run=(fn,...args)=>{
  if(window.google?.script?.run)return new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args));
+ if(navigator.onLine===false)return Promise.reject(Object.assign(new Error('Sin internet. Revisa la conexión e intenta otra vez.'),{net:true}));
  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args})})
-  .then(r=>r.json(),()=>{throw new Error('Sin conexión con el servidor. Revisa internet e intenta otra vez.')})
+  .then(r=>r.json(),()=>{throw Object.assign(new Error('Sin conexión con el servidor. Revisa internet e intenta otra vez.'),{net:true})})
   .then(j=>{if(!j.ok)throw new Error(j.error);return j.data})};
+const isNet=x=>!!x&&(x.net||/network|failed to fetch|HTTP 0|sin conexi|sin internet/i.test(String(x.message||x)));
 const errMsg=x=>String(x?.message||x||'Error').replace(/^(Exception|Error):\s*/,'');
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
@@ -541,6 +585,8 @@ function render(){setTabs();chip();if(mode==='s')renderS();else renderT();window
 /* ---------- Estudiantes ---------- */
 function classBox(){const c=PL?.cls;if(!c)return'';const p=Math.min(100,Math.round(c.progress/c.goal*100));
  return `<div class="clbox"><p style="margin:0"><b>${esc(c.name)}</b> · meta del curso esta semana</p>${bar('Curso',p)}${c.mission&&!c.missionDone?`<button class="btn3" data-act="mission">Misión: ${esc(c.mission.title)} · +10</button>`:c.mission?'<p class="ok" style="margin:0">¡Misión cumplida esta semana!</p>':''}</div>`}
+function qNote(){const q=qGet();if(!q.length)return'';const e=q.filter(x=>x.err).length;
+ return `<div class="qnote" role="status"><b>${q.length===1?'Hay 1 evaluación guardada':'Hay '+q.length+' evaluaciones guardadas'} en este equipo</b> esperando internet${e?` (${e} con problema)`:''}. Se envían solas al volver la conexión. <button class="link" data-act="qsend">Enviar ahora</button></div>`}
 function homeHTML(){
  const pc=PL?`<div class="pcard">${avatarSVG(PL.look,'big')}<h2>${esc(PL.name)}</h2><div class="stats">${stat(COIN,PL.coins,'monedas')}${stat(FLAME,PL.streak,PL.streak===1?'día de racha':'días de racha')}</div>
   ${classBox()}${PL.today?'<p class="note">¡Ya practicaste hoy! Tu racha está a salvo.</p>':PL.streak?'<p class="no">¡Practica hoy para no perder tu racha!</p>':''}
@@ -549,7 +595,7 @@ function homeHTML(){
   <div class="row c"><button class="btn big" data-act="pnew">Crear mi avatar</button><button class="btn2" data-act="plogin">Ya tengo código</button></div><p class="note"><button class="link" data-act="pset">Practicar sin avatar</button> · <button class="link" data-act="games">Juegos</button> · <button class="link" data-act="dict">Diccionario</button></p></div>`;
  return `<section class="hero home"><div class="wrap hg"><div><h1>Hello!<br><span class="hl">Let's practice English.</span></h1>
  <div class="card hc"><h2>¿Tienes una evaluación?</h2><p>Escribe el código que te dio tu profesora.</p>
- <form class="codeform" id="codeForm"><label class="sr" for="code">Código</label><input id="code" maxlength="4" autocomplete="off" placeholder="ABCD"><button class="btn big">Entrar</button></form><p class="err" id="err"></p></div>
+ <form class="codeform" id="codeForm"><label class="sr" for="code">Código</label><input id="code" maxlength="4" autocomplete="off" placeholder="ABCD"><button class="btn big">Entrar</button></form><p class="err" id="err"></p>${qNote()}</div>
  <div class="skills4" aria-hidden="true">${SKS.map(k=>`<div class="sk4 sk-${k}"><span class="sk4i">${SKI[k]}</span><b>${SK[k]}</b></div>`).join('')}</div></div>${pc}</div><div class="hills" aria-hidden="true"></div></section>`}
 function lookEditor(l){const sw=(k,v)=>`<button class="swb" data-act="look" data-k="${k}" data-v="${v}" aria-pressed="${l[k]===v}" aria-label="Color ${v}" style="background:${v}"></button>`;
  return `<label class="l">Piel</label><div class="sw">${SKINS.map(c=>sw('skin',c)).join('')}</div>
@@ -590,11 +636,11 @@ function renderS(){
   ${S.practice?`<h1>Practice time!</h1><p>${S.items.length} preguntas de práctica. Después de cada una verás si acertaste.${PL?' Cada acierto te da monedas.':''}</p>`:`<h1>Hi, ${esc(S.name)}!</h1><p>Vas a responder ${S.items.length} preguntas. Escucha con atención y hazlo con calma.${c.speaking&&canRec?' En speaking, tu voz se grabará para tu profesora.':''}</p>`}
   <div class="row" style="margin:14px 0 22px">${SKS.filter(k=>c[k]).map(k=>skChip(k,` · ${c[k]}`)).join('')}</div>
   <button class="btn big" data-act="go">Let's start!</button> ${S.preview?'<span class="chip c">Vista previa: no se guarda</span>':''}
-  <p style="margin-top:22px"><button class="btn2 small" data-act="sup" aria-pressed="${!!S.sup}">Modo apoyo (CEA / PIE): ${S.sup?'activado':'desactivado'}</button></p><p class="note">Menos alternativas, instrucciones en voz alta en español y textos que se pueden escuchar.</p></div></div><div class="hills" aria-hidden="true"></div></section>`;return}
+  <p style="margin-top:22px" class="row c"><button class="btn2 small" data-act="sup" aria-pressed="${!!S.sup}">Modo apoyo (CEA / PIE): ${S.sup?'activado':'desactivado'}</button>${S.practice?`<button class="btn2 small" data-act="projt" aria-pressed="${isProj()}">Pantalla grande para proyectar: ${isProj()?'activada':'desactivada'}</button>`:''}</p><p class="note">Menos alternativas, instrucciones en voz alta en español y textos que se pueden escuchar.</p></div></div><div class="hills" aria-hidden="true"></div></section>`;return}
  if(S.step==='done'&&S.practice)return renderPDone();
  if(S.step==='done'){const sc=calc(S.ans);
   app.innerHTML=`<section class="hero"><div class="wrap" style="grid-template-columns:1fr"><div class="panel center" style="margin:0 auto">
-  <div class="done">Great job!</div><p style="font-size:20px">Terminaste, ${esc(S.name)}. ${S.preview?'(Vista previa, no se guardó.)':S.saved===true?'Tus respuestas llegaron a tu profesora.':S.saved===false?'No se pudieron guardar las respuestas. Avísale a tu profesora.':'Enviando tus respuestas… no cierres la página.'}</p>
+  <div class="done">Great job!</div><p style="font-size:20px">Terminaste, ${esc(S.name)}. ${S.preview?'(Vista previa, no se guardó.)':S.saved===true?'Tus respuestas llegaron a tu profesora.':S.saved==='queued'?'No hay internet en este momento. Tus respuestas quedaron guardadas en este equipo y se enviarán solas cuando vuelva la conexión. Ya puedes terminar.':S.saved===false?'No se pudieron guardar las respuestas. Avísale a tu profesora.':'Enviando tus respuestas… no cierres la página.'}</p>
   ${ev.showScore?`<div class="card" style="text-align:left;margin:18px 0">${SKS.filter(k=>sc[k]&&sc[k].max).map(k=>bar(SK[k],pct(sc[k]))).join('')}</div>`:''}
   ${S.saved===false?'<button class="btn3 big" data-act="resend">Intentar enviar otra vez</button> ':''}<button class="btn big" data-act="home" ${S.saved==null&&!S.preview?'disabled':''}>Terminar</button></div></div></section>`;return}
  renderItem();
@@ -653,8 +699,25 @@ function answer(rec){if(S.items[S.i]?.key)rec.key=S.items[S.i].key;S.ans.push(re
 function calc(items){const sc={};items.forEach(a=>{const s=sc[a.sk]||(sc[a.sk]={got:0,max:0,pend:0});if(a.score==null)s.pend++;else{s.got+=a.score;s.max+=a.max}});return sc}
 const pct=s=>s&&s.max?Math.round(s.got/s.max*100):null;
 async function finish(){S.step='done';S.saved=null;renderS();if(S.preview)return;if(S.practice)return finishP();await submit()}
-async function submit(){const me=S;try{await Promise.allSettled(me.ups||[]);await run('submitResult',me.ev.id,me.name,JSON.stringify(me.ans),JSON.stringify({sup:!!me.sup}));me.saved=true}catch(e){me.saved=false;toast(errMsg(e))}if(S===me&&mode==='s')renderS()}
-async function finishP(){const me=S;if(!PL){me.res={};return renderS()}
+async function submit(){const me=S;try{await Promise.allSettled(me.ups||[]);
+ const p=me.payload||(me.payload={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),evId:me.ev.id,name:me.name,title:me.ev.title,meta:{sup:!!me.sup},at:Date.now()});p.items=me.ans.map(a=>({...a}));
+ try{await withRetry(()=>sendPayload(p));me.saved=true}catch(x){if(isNet(x)){queueAdd(p);me.saved='queued'}else{me.saved=false;toast(errMsg(x))}}}catch(e){me.saved=false;toast(errMsg(e))}if(S===me&&mode==='s')renderS()}
+async function sendPayload(p){for(const a of p.items){if(a._b){try{a.au=await run('saveAudio',p.evId,p.name,a._b,a._m)}catch(x){if(isNet(x))throw x}delete a._b;delete a._m}}
+ await run('submitResult',p.evId,p.name,JSON.stringify(p.items),JSON.stringify(p.meta||{}))}
+async function withRetry(f){for(let i=0;;i++){try{return await f()}catch(x){if(!isNet(x)||i>=2)throw x;await new Promise(r=>setTimeout(r,[1500,4000][i]))}}}
+/* Cola: respuestas guardadas en este equipo mientras no hay internet */
+const QK='ec_queue';
+function qGet(){try{const q=JSON.parse(localStorage.getItem(QK)||'[]');return Array.isArray(q)?q:[]}catch(e){return[]}}
+function qSet(q){try{if(q.length)localStorage.setItem(QK,JSON.stringify(q));else localStorage.removeItem(QK);return true}catch(e){return false}}
+function queueAdd(p){const q=qGet().filter(x=>x.id!==p.id);q.push(p);if(!qSet(q)){p.items.forEach(a=>{delete a._b;delete a._m});if(!qSet(q))toast('No se pudo guardar en este equipo. Avísale a tu profesora.')}qTimer()}
+let qBusy=false;
+async function flushQueue(force){if(qBusy)return;const q=qGet();if(!q.length)return;qBusy=true;let sent=0,err=0;
+ for(const p of q){if(p.err&&!force)continue;try{await sendPayload(p);sent++;qSet(qGet().filter(x=>x.id!==p.id))}catch(x){if(isNet(x))break;err++;qSet(qGet().map(y=>y.id===p.id?{...y,err:errMsg(x)}:y))}}
+ qBusy=false;if(sent)toast(sent===1?'Se envió 1 evaluación que estaba guardada en este equipo.':'Se enviaron '+sent+' evaluaciones que estaban guardadas en este equipo.');else if(force&&err)toast('El servidor no aceptó las respuestas guardadas: '+qGet().find(x=>x.err)?.err);else if(force)toast('Todavía no hay conexión. Se enviarán solas cuando vuelva internet.');
+ if(mode==='s'&&!S)renderS();qTimer()}
+function qTimer(){clearInterval(qTimer.t);if(qGet().some(x=>!x.err))qTimer.t=setInterval(()=>flushQueue(),30000)}
+window.addEventListener('online',()=>flushQueue());
+async function finishP(){const me=S;if(!PL||me.classMode){me.res={};return renderS()}
  try{const wk={add:me.ans.filter(a=>a.key&&a.score===0).map(a=>a.key),remove:me.ans.filter(a=>a.key&&a.score>0).map(a=>a.key)};const r=await run('finishPractice',PL.code,me.pts,me.items.length,me.missionId||'',JSON.stringify(wk));PL=r.player;me.res=r;LS.set('ec_player',PL.code);chip()}catch(e){me.res={err:errMsg(e)}}
  if(S===me&&mode==='s')renderS()}
 function renderPDone(){const sc=calc(S.ans),r=S.res;
@@ -717,13 +780,13 @@ function evalSpeech(){const it=S.items[S.i],r=S.rec,t=(r.text+' '+(r.partial||''
   tip=`<p style="width:100%;margin:0 0 4px" class="${s===2?'ok':'no'}">${s===2?'Excellent!':s===1?'Almost! Intenta otra vez.':'Try again!'}</p><p class="pron" style="width:100%">${words}</p><p class="note" style="width:100%;margin-top:0">Verde: se entendió bien · Rojo: practica esa palabra</p>`}
  nx.innerHTML=`${tip}<button class="btn2" data-act="retry">Intentar otra vez</button><button class="btn" data-act="sayok">Next</button>`}
 function speakRec(it,score,extra={}){const r=S.rec||{},rec={sk:'speaking',q:describe(it),right:it.target||'',tr:r.final||'',score,max:2,...extra};
- if(r.blob&&!S.practice&&!S.preview){const p=blobB64(r.blob).then(b=>run('saveAudio',S.ev.id,S.name,b,r.blob.type)).then(id=>{rec.au=id}).catch(()=>{});(S.ups=S.ups||[]).push(p)}
+ if(r.blob&&!S.practice&&!S.preview){const evId=S.ev.id,nm=S.name,mime=r.blob.type;const p=blobB64(r.blob).then(b=>{rec._b=b;rec._m=mime;return run('saveAudio',evId,nm,b,mime)}).then(id=>{rec.au=id;delete rec._b;delete rec._m}).catch(()=>{});(S.ups=S.ups||[]).push(p)}
  return rec}
 
 /* ---------- Profesoras ---------- */
 let AIOK=false;
 const fdt=x=>{const m=String(x).match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d:\d\d)/);return m?`${m[3]}/${m[2]} ${m[4]}`:x};
-const tnav=v=>`<div class="row tnav">${[['list','Evaluaciones'],['prog','Estudiantes'],['classes','Clases'],['bank','Banco'],...(COORD?[['coord','Coordinación']]:[])].map(([k,n])=>`<button class="tabb" data-act="tview" data-k="${k}" aria-pressed="${v===k}">${n}</button>`).join('')}</div>`;
+const tnav=v=>`<div class="row tnav">${[['list','Evaluaciones'],['tpl','Plantillas'],['prog','Estudiantes'],['classes','Clases'],['bank','Banco'],...(COORD?[['coord','Coordinación']]:[]),['help','Ayuda']].map(([k,n])=>`<button class="tabb" data-act="tview" data-k="${k}" aria-pressed="${v===k}">${n}</button>`).join('')}</div>`;
 const thead=(title,sub,v)=>`<section class="hero thero"><div class="wrap" style="grid-template-columns:1fr;padding-top:24px;padding-bottom:22px"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h1 style="font-size:38px">${title}</h1><p style="margin:0">${sub}</p></div><p style="margin:0">${esc(TE.email)} · <button class="link" data-act="tout">Cerrar sesión</button></p></div>${tnav(v)}</div></section>`;
 async function loadView(v){T={v,data:null};renderT();window.scrollTo(0,0);const fn={prog:'getAllResults',classes:'listClasses',bank:'listShared',coord:'getOverview'}[v];if(!fn)return;
  try{const d=await run(fn,TE.email,TE.pin);if(T.v===v){T.data=d;renderT()}}catch(x){toast(errMsg(x));if(T.v===v){T.data=[];renderT()}}}
@@ -753,16 +816,20 @@ function renderT(){
  if(T.v==='print')return renderPrint();
  if(T.v==='report')return renderReport();
  if(T.v==='coord')return renderCoord();
+ if(T.v==='tpl')return renderTpl();
+ if(T.v==='help')return renderHelp();
+ if(T.v==='aviso')return renderAviso();
+ if(T.v==='qr')return renderQR();
  T.v='list';const evs=[...EVALS].sort((a,b)=>(b.created||0)-(a.created||0));
  app.innerHTML=thead('Mis evaluaciones',`<a href="${esc(LINKS.sheet)}" target="_blank" rel="noopener">Mi planilla</a> · <a href="${esc(LINKS.folder)}" target="_blank" rel="noopener">Mi carpeta en Drive</a>`,'list')+`
- <section class="sec"><div class="wrap"><p><button class="btn big" data-act="new">Nueva evaluación</button></p>${!evs.length?'<div class="card"><h2>Aún no tienes evaluaciones</h2><p>Toca “Nueva evaluación”, o copia una del Banco.</p></div>':
+ <section class="sec"><div class="wrap"><p class="row"><button class="btn big" data-act="new">Nueva evaluación</button><button class="btn2" data-act="tview" data-k="tpl">Usar una plantilla</button><button class="btn2" data-act="qr">Afiche QR de la app</button></p>${!evs.length?`<div class="card"><h2>Aún no tienes evaluaciones</h2><p>Para conocer la app, crea la evaluación de ejemplo y pruébala como si fueras estudiante. También puedes partir de una plantilla lista o crear la tuya.</p><div class="row"><button class="btn3" data-act="demo">Crear evaluación de ejemplo</button><button class="btn2" data-act="tview" data-k="tpl">Ver plantillas listas</button><button class="btn2" data-act="tview" data-k="help">¿Cómo se usa?</button></div></div>`:
  `<div class="evs">${evs.map(e=>`<article class="card"><div class="row" style="justify-content:space-between"><span class="code">${esc(e.code)}</span><span class="chip ${e.open?'':'c'}">${e.open?'Abierta':'Cerrada'}</span></div>
  <h3 style="margin-top:12px;font-size:22px">${esc(e.title)}</h3><p style="margin:0 0 8px">${esc(e.course)}${e.sec?' '+esc(e.sec):''} · ${COUNTS[e.id]||0} respuestas${e.oa?`<br><span class="note">${esc(e.oa)}</span>`:''}${e.shared?'<br><span class="note">Compartida en el banco</span>':''}${e.openAt||e.closeAt?`<br><span class="note">${e.openAt?'Abre '+fdt(e.openAt):''}${e.openAt&&e.closeAt?' · ':''}${e.closeAt?'Cierra '+fdt(e.closeAt):''}</span>`:''}</p>
  <div class="row" style="margin-bottom:12px">${SKS.filter(k=>e.skills?.[k]).map(k=>skChip(k)).join('')}</div>
  <div class="row"><button class="btn small" data-act="res" data-id="${esc(e.id)}">Resultados</button><button class="btn2 small" data-act="edit" data-id="${esc(e.id)}">Editar</button>
- <button class="btn2 small" data-act="prev" data-id="${esc(e.id)}">Probar</button><button class="btn2 small" data-act="print" data-id="${esc(e.id)}">Imprimir</button><button class="btn2 small" data-act="toggle" data-id="${esc(e.id)}">${e.open?'Cerrar':'Abrir'}</button>
+ <button class="btn2 small" data-act="prev" data-id="${esc(e.id)}">Probar</button><button class="btn2 small" data-act="proj" data-id="${esc(e.id)}" title="Practicar todos juntos con el data, en letra grande">Proyectar</button><button class="btn2 small" data-act="qr" data-id="${esc(e.id)}">Afiche QR</button><button class="btn2 small" data-act="print" data-id="${esc(e.id)}">Imprimir</button><button class="btn2 small" data-act="toggle" data-id="${esc(e.id)}">${e.open?'Cerrar':'Abrir'}</button>
  <button class="btn2 small" data-act="del" data-id="${esc(e.id)}">${T.del===e.id?'¿Seguro? Eliminar':'Eliminar'}</button></div></article>`).join('')}</div>`}
- <div class="card" style="margin-top:24px"><h3>Privacidad</h3><p class="note">La app guarda en tu Drive nombres, respuestas y grabaciones de voz de estudiantes. Informa a los apoderados antes de usarla y borra los audios cuando ya no los necesites (botón “Borrar audios” en Resultados).</p><div class="row"><button class="btn2 small" data-act="consent">Copiar aviso para apoderados</button><button class="btn2 small" data-act="weekly" aria-pressed="${WEEKLY}">Resumen semanal por correo: ${WEEKLY?'activado':'desactivado'}</button></div></div>
+ <div class="card" style="margin-top:24px"><h3>Privacidad</h3><p class="note">La app guarda en tu Drive nombres, respuestas y grabaciones de voz de estudiantes. Informa a los apoderados antes de usarla y borra los audios cuando ya no los necesites (botón “Borrar audios” en Resultados).</p><div class="row"><button class="btn2 small" data-act="consent">Copiar aviso para apoderados</button><button class="btn2 small" data-act="tview" data-k="aviso">Imprimir aviso para apoderados</button><button class="btn2 small" data-act="weekly" aria-pressed="${WEEKLY}">Resumen semanal por correo: ${WEEKLY?'activado':'desactivado'}</button></div></div>
  <p class="note" style="margin-top:18px">Los estudiantes entran con el link de la app, sin cuenta, y escriben el código de la evaluación.</p></div></section>`;
 }
 function renderEdit(){const d=T.d,b=bandOf(d.course);
@@ -809,7 +876,7 @@ function renderRes(){const ev=EVALS.find(e=>e.id===T.id);if(!ev){T.v='list';retu
  const pend=rs.reduce((n,r)=>n+pendOf(r),0),det=rs.find(r=>r.id===T.det),an=analysis(rs),hasAu=rs.some(r=>(r.items||[]).some(a=>a.au));
  app.innerHTML=`<section class="sec"><div class="wrap"><p><button class="btn2 small" data-act="back">← Mis evaluaciones</button></p>
  <div class="row" style="justify-content:space-between;align-items:flex-end"><div><h1>${esc(ev.title)}</h1><p style="margin:0">${esc(ev.course)}${ev.sec?' '+esc(ev.sec):''} · código <span class="code" style="font-size:20px">${esc(ev.code)}</span>${ev.oa?` · ${esc(ev.oa)}`:''}</p></div>
- <div class="row"><a class="btn small lnk" href="${esc(LINKS.sheet)}" target="_blank" rel="noopener">Abrir planilla</a><button class="btn2 small" data-act="reload">Actualizar</button><button class="btn2 small" data-act="copy">Copiar tabla</button>${rs.length?'<button class="btn2 small" data-act="report">Informes para apoderados</button>':''}${hasAu?`<button class="btn2 small" data-act="delaud">${T.delaud?'¿Seguro? Borrar todos los audios':'Borrar audios'}</button>`:''}</div></div>
+ <div class="row"><a class="btn small lnk" href="${esc(LINKS.sheet)}" target="_blank" rel="noopener">Abrir planilla</a><button class="btn2 small" data-act="reload">Actualizar</button><button class="btn small" data-act="xlsx" ${rs.length?'':'disabled'}>Descargar Excel</button><button class="btn2 small" data-act="copy">Copiar tabla</button>${rs.length?'<button class="btn2 small" data-act="report">Informes para apoderados</button>':''}${hasAu?`<button class="btn2 small" data-act="delaud">${T.delaud?'¿Seguro? Borrar todos los audios':'Borrar audios'}</button>`:''}</div></div>
  <div class="grid2" style="margin:22px 0"><div class="card"><h3>Promedio del curso</h3>${ks.map(k=>bar(SK[k],avg[k])).join('')}</div>
  <div class="card"><h3>Resumen</h3><div class="row" style="gap:28px"><div><p style="font-size:40px;font-family:Fredoka;margin:0">${rs.length}</p><p style="margin:0">respondieron</p></div>${rs.length?`<div><p style="font-size:40px;font-family:Fredoka;margin:0">${fmtN((()=>{const v=rs.map(r=>notaOf(r.sc,ev.ex)).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null})())}</p><p style="margin:0">nota promedio (exigencia ${Math.round((ev.ex||.6)*100)} %)</p></div>`:''}</div>${pend?`<p class="no">${pend} respuestas de speaking o writing esperan tu puntaje</p>`:''}</div></div>
  ${an.length?`<div class="card" style="margin-bottom:22px"><h3>Preguntas más difíciles</h3><p class="note">Porcentaje de logro por pregunta, de menor a mayor. Útil para decidir qué reenseñar.</p>${an.map(x=>`<div class="sumrow anrow"><span title="${esc(x.q)}">${esc(SK[x.sk])} · ${esc(x.q.length>60?x.q.slice(0,58)+'…':x.q)}</span><div class="bar"><b style="width:${x.p}%"></b></div><span class="pct">${x.p}% <span class="note">(${x.n})</span></span></div>`).join('')}</div>`:''}
@@ -853,7 +920,7 @@ function renderProg(){const d=T.data;let body;
   let rows=Object.values(g).map(x=>{x.list.sort((a,b)=>a.at-b.at);x.first=av(x.list[0]);x.last=av(x.list[x.list.length-1]);return x});
   const courses=[...new Set(rows.map(x=>x.course))].sort(),f=T.course||'';if(f)rows=rows.filter(x=>x.course===f);
   rows.sort((a,b)=>a.course.localeCompare(b.course)||a.name.localeCompare(b.name));
-  body=`<div class="row" style="margin-bottom:12px"><label for="pg_course"><b>Curso</b></label><select class="f" id="pg_course" style="max-width:260px"><option value="">Todos</option>${courses.map(c=>`<option ${c===f?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+  T.rows=rows;body=`<div class="row" style="margin-bottom:12px"><label for="pg_course"><b>Curso</b></label><select class="f" id="pg_course" style="max-width:260px"><option value="">Todos</option>${courses.map(c=>`<option ${c===f?'selected':''}>${esc(c)}</option>`).join('')}</select><button class="btn small" data-act="xlsxp">Descargar Excel</button></div>
   <div class="card"><table class="stack"><thead><tr><th>Estudiante</th><th>Curso</th><th>Evaluaciones</th><th>Primera</th><th>Última</th><th>Avance</th></tr></thead><tbody>${rows.map(x=>{const dl=x.list.length>1&&x.first!=null&&x.last!=null?x.last-x.first:null;
    return`<tr><td><b>${esc(x.name)}</b><div class="note">${x.list.map(r=>esc(r.title)+': '+(av(r)??'–')+'%').join(' · ')}</div></td><td>${esc(x.course)}</td><td>${x.list.length}</td><td>${x.first??'–'}%</td><td>${x.last??'–'}%</td><td class="${dl>0?'ok':dl<0?'no':''}">${dl==null?'–':(dl>0?'+':'')+dl+' pts'}</td></tr>`}).join('')}</tbody></table></div>`}
  app.innerHTML=thead('Progreso de estudiantes','Promedio de cada evaluación, de la primera a la última. Se agrupa por nombre y curso tal como los escribieron.','prog')+`<section class="sec"><div class="wrap">${body}</div></section>`}
@@ -953,6 +1020,7 @@ app.addEventListener('change',e=>{const t=e.target;
 app.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
  /* inicio y jugador */
  if(a==='home')return goHome();
+ {const h=EXTRA_ACT[a];if(h)return h(b,id,e)}
  if(a==='exitq'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Seguro? Se pierde lo respondido';return}if(S?.rec?.on&&dict)dict.stop();const pv=S?.preview;S=null;if(pv){mode='t';T={v:'list'}}return render()}
  if(a==='pnew'){S={step:'pnew',look:{...DEF_LOOK,skin:SKINS[Math.random()*5|0],hair:HAIRS[Math.random()*5|0],hairC:HAIRC[Math.random()*6|0],shirt:SHIRTS[Math.random()*8|0]},name:'',course:''};return renderS()}
  if(a==='plogin'){S={step:'plogin'};return renderS()}
@@ -1036,7 +1104,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if
  if(a==='print'){T={v:'print',id};renderT();return window.scrollTo(0,0)}
  if(a==='reprint'){T.items=null;return renderPrint()}
  if(a==='doprint'){try{window.print()}catch(x){toast('Usa Ctrl+P para imprimir')}return}
- if(a==='consent'){try{await navigator.clipboard.writeText('Estimadas familias: en las clases de inglés usaremos la aplicación English Check para practicar y evaluar lectura, comprensión auditiva, expresión oral y escritura. La aplicación registra el nombre del estudiante, sus respuestas y, en las actividades orales, una grabación de su voz. Esta información la ve solo la profesora, se guarda en la cuenta institucional del colegio y se usa únicamente con fines pedagógicos. Las grabaciones se borran al terminar el semestre. Si tiene dudas o no desea que su hijo/a sea grabado/a, puede escribirnos.');toast('Aviso copiado')}catch(x){toast('No se pudo copiar')}return}
+ if(a==='consent'){try{await navigator.clipboard.writeText(CONSENT);toast('Aviso copiado')}catch(x){toast('No se pudo copiar')}return}
  if(a==='copyev'){b.disabled=true;try{setList(await run('copyEval',TE.email,TE.pin,id));toast('Copiada. Quedó cerrada para que la revises.');T={v:'list'};renderT();window.scrollTo(0,0)}catch(x){toast(errMsg(x));b.disabled=false}return}
  if(a==='delaud'){if(!T.delaud){T.delaud=1;return renderRes()}T.delaud=0;try{const n=await run('deleteAudios',TE.email,TE.pin,T.id);toast(n+' audios enviados a la papelera');loadRes(T.id)}catch(x){toast(errMsg(x))}return renderRes()}
  if(a==='clnew'){const nm=$('#cl_name').value.trim(),er=$('#clerr');if(nm.length<2){er.textContent='Ponle un nombre a la clase.';return}b.disabled=true;try{T.data=await run('createClass',TE.email,TE.pin,nm,$('#cl_course').value);renderClasses()}catch(x){er.textContent=errMsg(x);b.disabled=false}return}
@@ -1079,6 +1147,116 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if
 });
 
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='wans'&&e.target.tagName==='INPUT'){e.preventDefault();app.querySelector('[data-act=wsend]')?.click()}});
+/* ---------- Entrega: plantillas, QR, Excel, reportes, accesibilidad, proyectar ---------- */
+const APP_URL='https://profeignaciogonso-cmyk.github.io/english-check/';
+const CONSENT_P=['Estimadas familias: en las clases de inglés usaremos la aplicación English Check para practicar y evaluar lectura (reading), comprensión auditiva (listening), expresión oral (speaking) y escritura (writing).',
+ 'La aplicación registra el nombre del estudiante, sus respuestas y, en las actividades orales, una grabación breve de su voz. No pide correo, contraseña ni otros datos personales.',
+ 'Esta información la ve solo la profesora, se guarda en la cuenta institucional del colegio y se usa únicamente con fines pedagógicos. Las grabaciones se borran al terminar el semestre.',
+ 'Los estudiantes también pueden practicar en casa entrando a '+APP_URL.replace(/^https:\/\//,'')+' . La práctica no cuenta para la nota.',
+ 'Si tiene dudas o no desea que su hijo/a sea grabado/a, puede escribir a la profesora o indicarlo en la colilla.'];
+const CONSENT=CONSENT_P.join(' ');
+const TPL=[
+ ['Pre-kínder','My first words: colors and numbers',['colors','numbers'],'rls'],['Pre-kínder','Animals and toys',['animals','toys'],'rls'],
+ ['Kínder','My body and my school',['body','school'],'rls'],['Kínder','Yummy food and colors',['food','colors'],'rls'],
+ ['1° básico','Colors, numbers and school objects',['colors','numbers','school'],'rlsw'],['1° básico','Animals and toys',['animals','toys'],'rlsw'],
+ ['2° básico','My family and my body',['family','body'],'rlsw'],['2° básico','Clothes and food',['clothes','food'],'rlsw'],
+ ['3° básico','Animals and food',['animals','food'],'rlsw'],['3° básico','Family and clothes',['family','clothes'],'rlsw'],
+ ['4° básico','The weather and clothes',['weather','clothes'],'rlsw'],['4° básico','School, numbers and body',['school','numbers','body'],'rlsw'],
+ ['5° básico','Daily routines',['routine'],'rlsw'],['5° básico','Food and healthy habits',['healthy'],'rlsw'],
+ ['6° básico','Places in town',['town'],'rlsw'],['6° básico','Free time and hobbies',['freetime'],'rlsw'],
+ ['7° básico','Past holidays (past simple)',['holidays'],'rlsw'],['7° básico','Technology and screens',['technology'],'rlsw'],
+ ['8° básico','The environment',['environment'],'rlsw'],['8° básico','Free time and technology',['freetime','technology'],'rlsw']
+].map(([course,title,topics,sk])=>({course,title,topics,sk}));
+function tplData(t){return{title:t.title,course:t.course,sec:'',oa:'Contenidos: '+t.topics.map(x=>topicName(x).split(' · ')[0]).join(', '),shared:false,per:bandOf(t.course)==='pk'?4:5,
+ skills:{reading:t.sk.includes('r'),listening:t.sk.includes('l'),speaking:t.sk.includes('s'),writing:t.sk.includes('w')},topics:[...t.topics],custom:[],roster:[],showScore:false,open:true,ex:.6}}
+function demoData(){return{...tplData(TPL[8]),id:'',title:'DEMO – Animals and Food',per:3,showScore:true,oa:'Evaluación de ejemplo para conocer la app. Puedes borrarla cuando quieras.'}}
+function renderTpl(){const f=T.course||'',list=TPL.map((t,i)=>({...t,i})).filter(t=>!f||t.course===f);
+ app.innerHTML=thead('Plantillas listas','Evaluaciones armadas por curso con el banco de la app. Elige una, revísala y guárdala: puedes cambiar todo antes.','tpl')+`<section class="sec"><div class="wrap">
+ <div class="card tdemo"><div><h3 style="margin:0">¿Primera vez?</h3><p style="margin:4px 0 0">Crea la evaluación de ejemplo (3° básico, 3 preguntas por habilidad) y pruébala como estudiante.</p></div><button class="btn3" data-act="demo">Crear evaluación de ejemplo</button></div>
+ <div class="row" style="margin:18px 0 12px"><label for="tp_course"><b>Curso</b></label><select class="f" id="tp_course" style="max-width:260px"><option value="">Todos</option>${COURSES.map(c=>`<option ${c===f?'selected':''}>${c}</option>`).join('')}</select></div>
+ <div class="evs">${list.map(t=>{const d=tplData(t);return`<article class="card"><span class="chip y">${esc(t.course)}</span><h3 style="margin-top:10px;font-size:21px">${esc(t.title)}</h3><p class="note" style="margin:0 0 10px">${esc(t.topics.map(topicName).join(' · '))}</p>
+ <div class="row" style="margin-bottom:12px">${SKS.filter(k=>d.skills[k]).map(k=>skChip(k)).join('')}</div><button class="btn small" data-act="tpluse" data-i="${t.i}">Usar esta plantilla</button></article>`}).join('')}</div></div></section>`}
+function renderHelp(){const st=[['Crea una evaluación','Toca “Nueva evaluación” o parte de una plantilla. Elige curso, habilidades y contenidos. Puedes agregar preguntas propias o pedirle a la IA que las proponga a partir de lo que escribas.'],
+ ['Pruébala antes','Con “Probar” la respondes como estudiante y no se guarda nada.'],
+ ['Comparte el código','Cada evaluación tiene un código de 4 letras. Imprime el “Afiche QR”: al escanearlo, el código aparece solo. Los estudiantes no necesitan cuenta.'],
+ ['Deja que practiquen','Antes de rendir pueden tocar “Practicar primero”. En casa pueden crear su avatar y practicar cada día. Con “Proyectar” practican todos juntos en el data.'],
+ ['Revisa resultados','En “Resultados” ves la nota, el porcentaje por habilidad y las preguntas más difíciles. Escucha los audios de speaking y pon puntaje a speaking y writing (0, 1 o 2).'],
+ ['Descarga y comunica','“Descargar Excel” baja notas y detalle de cada respuesta. “Informes para apoderados” arma un informe por estudiante, listo para imprimir.']];
+ app.innerHTML=thead('¿Cómo se usa?','Guía rápida para profesoras.','help')+`<section class="sec"><div class="wrap"><ol class="hsteps">${st.map(([t,d],i)=>`<li class="card"><span class="hn">${i+1}</span><div><h3>${t}</h3><p style="margin:0">${d}</p></div></li>`).join('')}</ol>
+ <div class="grid2" style="margin-top:22px"><div class="card"><h3>Consejos para la sala</h3><ul class="tips"><li>Usa Chrome o Edge: ahí funcionan mejor el micrófono y la voz.</li><li>La primera vez el navegador pide permiso para el micrófono: hay que tocar “Permitir”.</li><li>Para speaking, mejor un lugar con poco ruido o audífonos con micrófono.</li><li>Si se corta internet al terminar, las respuestas quedan guardadas en el equipo y se envían solas al volver la conexión. No borres el historial del navegador mientras tanto.</li><li>Estudiantes con apoyo (CEA, PIE): agrega un * al final de su nombre en la lista del curso y la app activa el modo apoyo.</li><li>El botón “Aa” de arriba agranda la letra y activa una letra más fácil de leer.</li></ul></div>
+ <div class="card"><h3>Privacidad</h3><p>Los resultados y audios quedan solo en tu Google Drive. Antes de usarla, envía el aviso a los apoderados.</p><div class="row"><button class="btn2 small" data-act="tview" data-k="aviso">Imprimir aviso para apoderados</button><button class="btn2 small" data-act="consent">Copiar aviso</button></div>
+ <h3 style="margin-top:20px">¿Problemas o ideas?</h3><p style="margin:0">Usa “Avísanos” al pie de la página. Llega directo a quien administra la app.</p></div></div></div></section>`}
+function renderAviso(){app.innerHTML=`<section class="sec printable"><div class="wrap panel"><div class="row noprint" style="justify-content:space-between;margin-bottom:14px"><button class="btn2 small" data-act="tview" data-k="list">← Volver</button><button class="btn small" data-act="doprint">Imprimir o guardar PDF</button></div>
+ <article class="aviso"><h2>Aviso a las familias: uso de English Check en la clase de inglés</h2>${CONSENT_P.map(p=>`<p>${esc(p)}</p>`).join('')}<p style="margin-top:22px">Saluda atentamente,<br>Profesora de inglés</p>
+ <div class="cut"><p><b>Colilla de recepción</b> (devolver a la profesora)</p><p>Nombre del estudiante: ______________________________ Curso: ________</p><p>☐ Recibí la información.&nbsp;&nbsp; ☐ No autorizo que se grabe la voz de mi hijo/a en las actividades orales.</p><p>Nombre y firma apoderado/a: ______________________________</p></div></article></div></section>`}
+function renderQR(){const ev=T.id?EVALS.find(x=>x.id===T.id):null,url=APP_URL+(ev?'?c='+encodeURIComponent(ev.code):''),short=APP_URL.replace(/^https:\/\//,'');
+ app.innerHTML=`<section class="sec printable"><div class="wrap panel"><div class="row noprint" style="justify-content:space-between;margin-bottom:14px"><button class="btn2 small" data-act="tview" data-k="list">← Mis evaluaciones</button><button class="btn small" data-act="doprint">Imprimir o guardar PDF</button></div>
+ <article class="poster"><div class="pbrand"><i aria-hidden="true"></i>English Check</div><h1>${ev?esc(ev.title):"Let's practice English!"}</h1><p class="psub">${ev?esc(ev.course)+(ev.sec?' '+esc(ev.sec):''):'Practica inglés, crea tu avatar y responde las evaluaciones de tu profesora.'}</p>
+ <div class="pgrid"><div class="qrbox" id="qrbox"><p>Cargando código QR…</p></div><ol class="psteps"><li><b>Escanea el código</b> con la cámara, o entra a<br><span class="purl">${esc(short)}</span></li>${ev?`<li><b>Escribe el código</b><span class="pcode">${esc(ev.code)}</span><span class="note">Si escaneaste, aparece solo.</span></li><li><b>Toca o escribe tu nombre</b> y ¡a responder!</li>`:`<li><b>Escribe el código</b> que te dé tu profesora para cada evaluación.</li><li><b>Crea tu avatar</b> y practica cada día para mantener tu racha.</li>`}</ol></div></article>
+ <p class="note noprint" style="text-align:center">Link para compartir: <a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a> <button class="link" data-act="cpurl" data-u="${esc(url)}">Copiar</button></p></div></section>`;
+ drawQR(url,$('#qrbox'))}
+const LIBS={};
+function loadLib(src,glob){if(window[glob])return Promise.resolve();return LIBS[src]||(LIBS[src]=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.async=true;sc.onload=()=>window[glob]?res():rej(new Error('lib'));sc.onerror=()=>{delete LIBS[src];sc.remove();rej(new Error('No se pudo cargar. Revisa internet.'))};document.head.appendChild(sc)}))}
+async function drawQR(url,el){try{await loadLib('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js','qrcode');const q=qrcode(0,'M');q.addData(url);q.make();if(el.isConnected)el.innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true,alt:'Código QR de English Check'})}catch(x){if(el.isConnected)el.innerHTML='<p>No se pudo dibujar el QR sin internet. Usa el link.</p>'}}
+const XLSX_SRC='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+const fname=s=>String(s).replace(/[^\p{L}\p{N} ._-]+/gu,' ').replace(/\s+/g,' ').trim().slice(0,90)||'English Check';
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+async function saveXlsx(sheets,name){toast('Preparando Excel…');try{await loadLib(XLSX_SRC,'XLSX');const wb=XLSX.utils.book_new();
+  sheets.forEach(([n,rows,w])=>{const ws=XLSX.utils.aoa_to_sheet(rows);if(w)ws['!cols']=w.map(x=>({wch:x}));XLSX.utils.book_append_sheet(wb,ws,n)});
+  dl(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),fname(name)+'.xlsx');toast('Excel descargado')}
+ catch(x){const r=sheets[0][1].map(l=>l.map(v=>{v=String(v??'');return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')).join('\r\n');dl(new Blob(['﻿'+r],{type:'text/csv;charset=utf-8'}),fname(name)+'.csv');toast('Se descargó como CSV (se abre con Excel)')}}
+function exportRes(ev){const rs=RES.filter(r=>r.evalId===ev.id).sort((a,b)=>String(a.student).localeCompare(String(b.student),'es')),ks=SKS.filter(k=>ev.skills?.[k]);
+ const notas=[['Estudiante','Fecha',...ks.map(k=>SK[k]+' %'),'Nota','Respuestas por puntuar'],...rs.map(r=>[String(r.student),new Date(r.at).toLocaleString('es-CL'),...ks.map(k=>pct(r.sc?.[k])??''),notaOf(r.sc,ev.ex)??'',pendOf(r)])];
+ const det=[['Estudiante','Habilidad','Pregunta','Respuesta del estudiante','Respuesta correcta','Puntaje','Puntaje máximo'],...rs.flatMap(r=>(r.items||[]).map(a=>[String(r.student),SK[a.sk]||a.sk,a.q||'',a.sk==='speaking'?(a.tr||''):(a.given||''),a.right||'',a.score==null?'por puntuar':a.score,a.max||1]))];
+ const info=[['Evaluación',ev.title],['Curso',ev.course+(ev.sec?' '+ev.sec:'')],['Código',ev.code],['Objetivo',ev.oa||''],['Exigencia',Math.round((ev.ex||.6)*100)+' %'],['Respuestas',rs.length],['Descargado',new Date().toLocaleString('es-CL')]];
+ return saveXlsx([['Notas',notas,[30,18,...ks.map(()=>12),8,12]],['Detalle',det,[28,12,50,40,30,12,10]],['Datos',info,[14,60]]],'Notas '+ev.title+' '+ev.course+(ev.sec?' '+ev.sec:''))}
+function exportProg(){const out=[['Estudiante','Curso','Evaluaciones','Primera %','Última %','Avance (puntos)','Evaluaciones rendidas']];(T.rows||[]).forEach(x=>{const d=x.list.length>1&&x.first!=null&&x.last!=null?x.last-x.first:'';out.push([x.name,x.course,x.list.length,x.first??'',x.last??'',d,x.list.map(r=>r.title).join(' | ')])});
+ return saveXlsx([['Progreso',out,[30,14,12,10,10,14,60]]],'Progreso estudiantes'+(T.course?' '+T.course:''))}
+/* Diálogo */
+function openDlg(h){const d=$('#dlg');$('#dlgB').innerHTML=h;if(d.showModal){if(!d.open)d.showModal()}else d.setAttribute('open','');setTimeout(()=>d.querySelector('textarea,input,button')?.focus(),30)}
+function closeDlg(){const d=$('#dlg');if(d.close)d.close();else d.removeAttribute('open')}
+function openReport(){openDlg(`<h2 id="dlgT">¿Algo no funciona o tienes una idea?</h2><p class="note" style="margin-top:0">Cuéntanos qué pasó o qué te gustaría. Llega directo a quien administra la app. No escribas datos personales de estudiantes.</p>
+ <label class="l" for="rp_t">Mensaje</label><textarea class="f" id="rp_t" rows="5" maxlength="2000" placeholder="Ej: en el tablet de la sala el micrófono no graba…"></textarea>
+ <label class="l" for="rp_e">Tu correo <span class="note">(opcional, para responderte)</span></label><input class="f" id="rp_e" type="email" autocomplete="email" value="${esc(TE?.email||'')}">
+ <p class="err" id="rp_err"></p><p class="row"><button class="btn" data-dlg="rsend">Enviar</button><button class="btn2" data-dlg="close">Cancelar</button></p>`)}
+/* Accesibilidad */
+let A11Y={size:0,font:false,contrast:false,calm:false};try{A11Y={...A11Y,...JSON.parse(LS.get('ec_a11y')||'{}')}}catch(e){}
+function applyA11y(){const h=document.documentElement;h.classList.toggle('a-s1',A11Y.size===1);h.classList.toggle('a-s2',A11Y.size===2);h.classList.toggle('a-font',!!A11Y.font);h.classList.toggle('a-contrast',!!A11Y.contrast);h.classList.toggle('a-calm',!!A11Y.calm);
+ if(A11Y.font&&!$('#fontA')){const l=document.createElement('link');l.id='fontA';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap';document.head.appendChild(l)}}
+function a11yHTML(){const o=(k,v,t)=>`<button class="btn2 small" data-dlg="a11y" data-k="${k}" data-v="${v}" aria-pressed="${A11Y[k]===v}">${t}</button>`;
+ return `<h2 id="dlgT">Opciones de lectura</h2><p class="note" style="margin-top:0">Se guardan en este equipo.</p><label class="l">Tamaño de letra</label><div class="row">${o('size',0,'Normal')}${o('size',1,'Grande')}${o('size',2,'Muy grande')}</div>
+ <label class="l">Letra fácil de leer</label><div class="row">${o('font',false,'No')}${o('font',true,'Sí')}</div>
+ <label class="l">Más contraste</label><div class="row">${o('contrast',false,'No')}${o('contrast',true,'Sí')}</div>
+ <label class="l">Sin animaciones</label><div class="row">${o('calm',false,'No')}${o('calm',true,'Sí')}</div>
+ <p class="row" style="margin-top:20px"><button class="btn" data-dlg="close">Listo</button></p>`}
+/* Pantalla grande para proyectar */
+const isProj=()=>document.documentElement.classList.contains('proj');
+function setProj(on){document.documentElement.classList.toggle('proj',on);$('#projX').hidden=!on;try{if(on&&!document.fullscreenElement)document.documentElement.requestFullscreen?.()?.catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen?.()?.catch(()=>{})}catch(e){}}
+const EXTRA_ACT={
+ qsend:()=>flushQueue(true),
+ projt:()=>{setProj(!isProj());renderS()},
+ proj:(b,id)=>{const ev=EVALS.find(x=>x.id===id);if(!ev)return;mode='s';setProj(true);const pl=PL;PL=null;startP({course:ev.course,skills:{...ev.skills},topics:[...(ev.topics||[])],per:ev.per||5,custom:ev.custom||[]},null);PL=pl;S.classMode=true;setTabs();chip();renderS();window.scrollTo(0,0)},
+ qr:(b,id)=>{T={v:'qr',id:id||null};renderT();window.scrollTo(0,0)},
+ cpurl:async b=>{try{await navigator.clipboard.writeText(b.dataset.u);toast('Link copiado')}catch(x){toast('No se pudo copiar')}},
+ xlsx:()=>{const ev=EVALS.find(x=>x.id===T.id);if(ev)exportRes(ev)},
+ xlsxp:()=>exportProg(),
+ tpluse:b=>{T={v:'edit',ai:null,d:tplData(TPL[+b.dataset.i])};renderT();window.scrollTo(0,0);toast('Revisa la plantilla y toca Guardar')},
+ demo:async b=>{b.disabled=true;b.textContent='Creando…';try{setList(await run('saveEval',TE.email,TE.pin,JSON.stringify(demoData())));T={v:'list'};renderT();window.scrollTo(0,0);toast('¡Lista! Toca “Probar” para verla como estudiante.')}catch(x){toast(errMsg(x));b.disabled=false;b.textContent='Crear evaluación de ejemplo'}}
+};
+app.addEventListener('change',e=>{if(mode==='t'&&T.v==='tpl'&&e.target.id==='tp_course'){T.course=e.target.value;renderTpl()}});
+$('#projX').onclick=()=>{setProj(false);if(mode==='s')renderS()};
+$('#a11yBtn').onclick=()=>openDlg(a11yHTML());
+$('#repBtn').onclick=openReport;
+$('#dlg').addEventListener('click',async e=>{const d=$('#dlg');if(e.target===d)return closeDlg();const b=e.target.closest('[data-dlg]');if(!b)return;const a=b.dataset.dlg;
+ if(a==='close')return closeDlg();
+ if(a==='a11y'){A11Y[b.dataset.k]=JSON.parse(b.dataset.v);LS.set('ec_a11y',JSON.stringify(A11Y));applyA11y();$('#dlgB').innerHTML=a11yHTML();return}
+ if(a==='rsend'){const t=$('#rp_t').value.trim(),em=$('#rp_e').value.trim(),er=$('#rp_err');if(t.length<5){er.textContent='Cuéntanos un poco más.';return}
+  const ctx=(mode==='t'?'Profesora · '+(T.v||''):'Estudiante · '+(S?.step||'inicio'))+(S?.ev?.code?' · código '+S.ev.code:'')+' · '+navigator.userAgent.slice(0,200);
+  b.disabled=true;er.textContent='Enviando…';
+  try{await run('reportar',t,ctx,em);$('#dlgB').innerHTML='<h2 id="dlgT">¡Gracias!</h2><p>Recibimos tu mensaje. Si dejaste tu correo, te responderemos.</p><p><button class="btn" data-dlg="close">Cerrar</button></p>'}
+  catch(x){b.disabled=false;if(/no permitida/i.test(errMsg(x))){er.innerHTML='El envío todavía no está activo. Copia el mensaje y envíaselo a quien administra la app. <button class="link" data-dlg="rcopy">Copiar mensaje</button>'}else er.textContent=errMsg(x)}return}
+ if(a==='rcopy'){try{await navigator.clipboard.writeText($('#rp_t').value);toast('Mensaje copiado')}catch(x){}}});
+applyA11y();
 /* ---------- App instalable ---------- */
 let instEv=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#instBtn').hidden=false});
@@ -1087,6 +1265,8 @@ if('serviceWorker' in navigator&&!window.google?.script&&location.protocol==='ht
 /* ---------- Inicio ---------- */
 if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}
 render();
+{const qc=(new URLSearchParams(location.search).get('c')||'').trim().toUpperCase();if(/^[A-Z0-9]{4}$/.test(qc))setTimeout(()=>{const i=$('#code');if(i&&mode==='s'&&!S){i.value=qc;$('#codeForm').requestSubmit()}},60)}
+flushQueue();qTimer();
 const saved=LS.get('ec_player');
 if(saved)run('getPlayer',saved).then(p=>{PL=p;if(mode==='s'&&!S)render();else chip()}).catch(()=>LS.del('ec_player'));
 }
