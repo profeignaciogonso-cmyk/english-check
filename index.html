@@ -99,6 +99,58 @@ html.a-calm *,html.a-calm *::before,html.a-calm *::after{animation:none!importan
 @media(max-width:700px){.pgrid{grid-template-columns:1fr}.poster{padding:22px}}
 @media print{.foot,.projx,#dlg{display:none!important}.poster{border-width:3px;page-break-inside:avoid;margin:0 auto}.aviso{box-shadow:none;padding:0}html.proj #app,html.a-s1 #app,html.a-s2 #app{zoom:1}}
 </style>
+<style>
+/* ---- Cuentos, camino, meta diaria, juego en vivo, informe UTP ---- */
+.stgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.stcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--bg);border:3px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 4px 0 var(--line)}
+.stcard:hover{border-color:var(--blue)}.ste{font-size:44px;line-height:1}.stcard b{font-size:19px}
+.story{display:flex;flex-direction:column;gap:12px}
+.sline{display:flex;align-items:flex-end;gap:10px;opacity:.75}.sline.cur{opacity:1}.sline.r{flex-direction:row-reverse}
+.sav{font-size:40px;line-height:1;flex:none}
+.sbub{background:var(--bg);border:3px solid var(--line);border-radius:20px;padding:10px 16px;max-width:78%;display:flex;flex-direction:column;gap:2px}
+.sline.cur .sbub{border-color:var(--blue)}.sline.r .sbub{align-items:flex-end;text-align:right}
+.sname{font-size:13px;font-weight:800;color:var(--mut)}
+.stext{background:none;padding:0;min-height:0;text-align:inherit;font-size:21px;font-weight:700;line-height:1.35;border-radius:6px;text-decoration:underline dotted var(--line) 2px;text-underline-offset:5px}
+.ses{font-size:16px;color:var(--mut);font-style:italic}
+.sspk{background:var(--card);border-radius:50%;width:46px;height:46px;min-height:46px;padding:0;display:grid;place-items:center;flex:none;color:var(--blue2)}.sspk svg{width:22px;height:22px}
+.sq{border:3px dashed var(--line);border-radius:20px;padding:14px 16px;background:var(--card)}.sq.cur{border-color:var(--blue)}.sqq{margin:0 0 10px;font-size:19px}.sqo{display:grid;gap:8px}
+.snext{position:sticky;bottom:12px;margin-top:20px;display:flex;justify-content:center}.snext .btn{min-width:min(100%,320px);box-shadow:0 6px 20px #0002}
+.goal{display:flex;align-items:center;gap:10px;margin:8px auto 14px;width:fit-content;text-align:left}.goal div{display:flex;flex-direction:column;line-height:1.2}.goal.big{margin:0}.goalwrap{margin-top:16px;color:var(--ink)}
+.path{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0}
+.phead{width:100%;max-width:560px;background:var(--blue);color:#fff;border-radius:20px;padding:14px 20px;margin:18px 0 10px}.phead h3{margin:8px 0 0;color:#fff;font-size:22px}.phead.tch{background:#141a33}
+.pnode{display:flex;flex-direction:column;align-items:center;transform:translateX(var(--off));margin:4px 0}
+.pbtn{width:78px;height:72px;border-radius:50%;font-size:30px;padding:0;display:grid;place-items:center;border:0}
+.pbtn.open{background:var(--blue);color:#fff;box-shadow:0 7px 0 var(--blueD,#1d3fb0)}.pbtn.done{background:#ffd23f;color:#5a4300;box-shadow:0 7px 0 #e0a800}
+.pbtn.lock{background:var(--card);color:var(--mut);box-shadow:0 7px 0 var(--line);cursor:not-allowed}.pbtn.cur{outline:5px solid #ffd23f88;outline-offset:6px}
+.pbtn:not(.lock):active{transform:translateY(5px);box-shadow:0 2px 0 var(--line)}
+.plab{font-weight:800;font-size:14px;margin-top:10px;color:var(--mut)}
+.live .livecard{max-width:720px;margin:0 auto;padding:32px}.lav .av,.lav svg{width:150px;height:auto;margin:0 auto}.lbig{font-size:90px}
+.lcount{font:600 88px/1 Fredoka,sans-serif;color:var(--blue);margin:10px 0}
+.lopts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.lopt{background:var(--lc);color:#fff;border-radius:20px;min-height:120px;font-size:22px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;box-shadow:0 6px 0 #0003;text-align:center}
+.lopt[style*="#f5b400"]{color:#2b2100}.lsh{font-size:30px;line-height:1}.lpic .emo,.lpic .dot{font-size:46px}.lopt .emo{font-size:56px}
+.lopts.tv .lopt{min-height:96px;font-size:26px;box-shadow:none}
+.lres h1{font-size:48px}.lres.yes h1{color:var(--ok)}.lres.nope h1{color:var(--coral)}.lpts{font:600 56px Fredoka,sans-serif;color:var(--ok);margin:0}
+.podium{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:12px;max-width:560px;margin:18px auto}
+.pod{display:flex;flex-direction:column;align-items:center;gap:4px}.podav svg{width:80px;height:auto}.podav span{font-size:48px}
+.podbar{width:100%;background:var(--blue);color:#fff;font:600 30px Fredoka,sans-serif;display:grid;place-items:center;border-radius:14px 14px 0 0}
+.p1 .podbar{height:120px;background:#e0a800}.p2 .podbar{height:86px}.p3 .podbar{height:60px;background:#ff6b5b}
+.livet .lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:30px;align-items:start}
+.lbl{font-size:20px}.lcode{font:600 clamp(56px,9vw,104px)/1 Fredoka,sans-serif;letter-spacing:.06em;color:var(--blue2);margin:10px 0 16px}
+.lqr{max-width:240px}.lplayers{display:flex;flex-wrap:wrap;gap:8px}.lpl{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:6px 14px 6px 6px;font-weight:800}
+.lmini svg{width:34px;height:34px;display:block}.ltimer{font:600 28px Fredoka,sans-serif}
+.lq{font-size:clamp(30px,4vw,46px);margin:18px 0}.lqpic .emo{font-size:90px}.lpass{font-size:24px}
+.lbars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:end;min-height:220px}
+.lbarc{display:flex;flex-direction:column;align-items:center;gap:6px}.lbar{width:100%;background:var(--lc);border-radius:12px 12px 0 0;opacity:.45}.lbarc.good .lbar{opacity:1}.lbn{font:600 26px Fredoka,sans-serif}.lbl2{font-weight:800;text-align:center}.lbarc.good .lbl2{color:var(--ok)}
+.lboard{list-style:none;padding:0;margin:0;max-width:640px;counter-reset:r}.lboard li{counter-increment:r;display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:8px 16px;margin-bottom:8px;font-size:20px}
+.lboard li::before{content:counter(r);font:600 24px Fredoka,sans-serif;width:28px}.lboard li span:last-child{margin-left:auto;font-weight:800}
+.hbars{display:grid;gap:10px;margin:8px 0}.hbrow{display:grid;grid-template-columns:minmax(90px,30%) 1fr 52px;gap:10px;align-items:center}
+.hbl{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hbt{background:var(--card);border-radius:6px;height:18px;overflow:hidden}.hbt b{display:block;height:100%;border-radius:0 4px 4px 0}.hbv{font-weight:800;text-align:right}
+.utp h3{margin-top:24px}.utphead{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-end;border-bottom:2px solid var(--line);padding-bottom:16px;margin-bottom:8px}
+.kpis{display:flex;gap:12px;flex-wrap:wrap}.kpi{background:var(--card);border-radius:16px;padding:10px 16px;min-width:110px;display:flex;flex-direction:column}.kpi b{font:600 30px Fredoka,sans-serif}.kpi span{font-size:13px;color:var(--mut)}
+@media(max-width:700px){.livet .lgrid{grid-template-columns:1fr}.lopts{gap:10px}.lopt{min-height:96px;font-size:19px}.lbars{gap:8px}.pnode{transform:translateX(calc(var(--off)*.6))}}
+@media print{.utp{box-shadow:none;border:0}.hbt{border:1px solid #999}}
+</style>
 <button class="projx" id="projX" hidden>Salir de pantalla grande</button>
 <dialog id="dlg" aria-labelledby="dlgT"><div id="dlgB"></div></dialog>
 <main id="app"><section class="hero"><div class="wrap"><h1 style="padding:40px 0">Hello! Let's practice English.</h1></div></section></main>
@@ -642,12 +694,12 @@ function qNote(){const q=qGet();if(!q.length)return'';const e=q.filter(x=>x.err)
 function homeHTML(){
  const pc=PL?`<div class="pcard">${avatarSVG(PL.look,'big')}<h2>${esc(PL.name)}</h2><div class="stats">${stat(COIN,PL.coins,'monedas')}${stat(FLAME,PL.streak,PL.streak===1?'día de racha':'días de racha')}</div>
   ${classBox()}${PL.today?'<p class="note">¡Ya practicaste hoy! Tu racha está a salvo.</p>':PL.streak?'<p class="no">¡Practica hoy para no perder tu racha!</p>':''}
-  <div class="row c"><button class="btn big" data-act="pset">Practicar</button><button class="btn2" data-act="me">Vestir mi avatar</button></div><div class="row c" style="margin-top:8px"><button class="btn2 small" data-act="games">Juegos</button><button class="btn2 small" data-act="dict">Diccionario</button></div><p class="note"><button class="link" data-act="plogout">No soy ${esc(PL.name)}</button></p></div>`
+  ${goalRing()}<div class="row c"><button class="btn big" data-act="path">Mi camino</button><button class="btn2" data-act="me">Vestir mi avatar</button></div><div class="row c" style="margin-top:8px"><button class="btn2 small" data-act="pset">Práctica libre</button><button class="btn2 small" data-act="stories">Cuentos</button><button class="btn2 small" data-act="games">Juegos</button><button class="btn2 small" data-act="dict">Diccionario</button></div><p class="note"><button class="link" data-act="plogout">No soy ${esc(PL.name)}</button></p></div>`
  :`<div class="pcard">${avatarSVG({...DEF_LOOK,hat:'party',pet:'cat'},'big')}<h2>Practica y gana monedas</h2><p>Crea tu avatar, practica cada día para mantener tu racha y consigue gorros, lentes, mascotas y más.</p>
-  <div class="row c"><button class="btn big" data-act="pnew">Crear mi avatar</button><button class="btn2" data-act="plogin">Ya tengo código</button></div><p class="note"><button class="link" data-act="pset">Practicar sin avatar</button> · <button class="link" data-act="games">Juegos</button> · <button class="link" data-act="dict">Diccionario</button></p></div>`;
+  <div class="row c"><button class="btn big" data-act="pnew">Crear mi avatar</button><button class="btn2" data-act="plogin">Ya tengo código</button></div><p class="note"><button class="link" data-act="path">Mi camino</button> · <button class="link" data-act="pset">Practicar sin avatar</button> · <button class="link" data-act="stories">Cuentos</button> · <button class="link" data-act="games">Juegos</button> · <button class="link" data-act="dict">Diccionario</button></p></div>`;
  return `<section class="hero home"><div class="wrap hg"><div><h1>Hello!<br><span class="hl">Let's practice English.</span></h1>
  <div class="card hc"><h2>¿Tienes una evaluación?</h2><p>Escribe el código que te dio tu profesora.</p>
- <form class="codeform" id="codeForm"><label class="sr" for="code">Código</label><input id="code" maxlength="4" autocomplete="off" placeholder="ABCD"><button class="btn big">Entrar</button></form><p class="err" id="err"></p>${qNote()}</div>
+ <form class="codeform" id="codeForm"><label class="sr" for="code">Código</label><input id="code" maxlength="4" autocomplete="off" placeholder="ABCD"><button class="btn big">Entrar</button></form><p class="err" id="err"></p><p class="note" style="margin:0"><button class="link" data-act="ljoin">¿Tu profesora inició un juego en vivo? Entra aquí</button></p>${qNote()}</div>
  <div class="skills4" aria-hidden="true">${SKS.map(k=>`<div class="sk4 sk-${k}"><span class="sk4i">${SKI[k]}</span><b>${SK[k]}</b></div>`).join('')}</div></div>${pc}</div><div class="hills" aria-hidden="true"></div></section>`}
 function lookEditor(l){const sw=(k,v)=>`<button class="swb" data-act="look" data-k="${k}" data-v="${v}" aria-pressed="${l[k]===v}" aria-label="Color ${v}" style="background:${v}"></button>`;
  return `<label class="l">Piel</label><div class="sw">${SKINS.map(c=>sw('skin',c)).join('')}</div>
@@ -657,6 +709,7 @@ function lookEditor(l){const sw=(k,v)=>`<button class="swb" data-act="look" data
 function renderS(){
  document.body.classList.toggle('supm',!!S?.sup);
  if(!S){app.innerHTML=homeHTML();return}
+ if(RENDER_S[S.step])return RENDER_S[S.step]();
  const ev=S.ev;
  if(S.step==='pnew'){app.innerHTML=`<section class="sec"><div class="wrap rg"><div class="sticky" id="avPrev">${avatarSVG(S.look,'big')}</div><div><span class="chip y">Nuevo jugador</span><h1 style="margin-top:12px">Crea tu avatar</h1>
   <div class="card"><label class="l" for="p_name">Tu nombre</label><input class="f" id="p_name" maxlength="40" autocomplete="off" value="${esc(S.name||'')}">
@@ -838,9 +891,9 @@ function speakRec(it,score,extra={}){const r=S.rec||{},rec={sk:'speaking',q:desc
 /* ---------- Profesoras ---------- */
 let AIOK=false;
 const fdt=x=>{const m=String(x).match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d:\d\d)/);return m?`${m[3]}/${m[2]} ${m[4]}`:x};
-const tnav=v=>`<div class="row tnav">${[['list','Evaluaciones'],['tpl','Plantillas'],['prog','Estudiantes'],['classes','Clases'],['bank','Banco'],...(COORD?[['coord','Coordinación']]:[]),['help','Ayuda']].map(([k,n])=>`<button class="tabb" data-act="tview" data-k="${k}" aria-pressed="${v===k}">${n}</button>`).join('')}</div>`;
+const tnav=v=>`<div class="row tnav">${[['list','Evaluaciones'],['tpl','Plantillas'],['prog','Estudiantes'],['classes','Clases'],['bank','Banco'],['utp','Informe UTP'],...(COORD?[['coord','Coordinación']]:[]),['help','Ayuda']].map(([k,n])=>`<button class="tabb" data-act="tview" data-k="${k}" aria-pressed="${v===k}">${n}</button>`).join('')}</div>`;
 const thead=(title,sub,v)=>`<section class="hero thero"><div class="wrap" style="grid-template-columns:1fr;padding-top:24px;padding-bottom:22px"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h1 style="font-size:38px">${title}</h1><p style="margin:0">${sub}</p></div><p style="margin:0">${esc(TE.email)} · <button class="link" data-act="tout">Cerrar sesión</button></p></div>${tnav(v)}</div></section>`;
-async function loadView(v){T={v,data:null};renderT();window.scrollTo(0,0);const fn={prog:'getAllResults',classes:'listClasses',bank:'listShared',coord:'getOverview'}[v];if(!fn)return;
+async function loadView(v){T={v,data:null};renderT();window.scrollTo(0,0);const fn={prog:'getAllResults',utp:'getAllResults',classes:'listClasses',bank:'listShared',coord:'getOverview'}[v];if(!fn)return;
  try{const d=await run(fn,TE.email,TE.pin);if(T.v===v){T.data=d;renderT()}}catch(x){toast(errMsg(x));if(T.v===v){T.data=[];renderT()}}}
 let COORD=false,WEEKLY=false;
 function setList(r){EVALS=r.evals||[];COUNTS=r.counts||{};LINKS={sheet:r.sheet,folder:r.folder};AIOK=!!r.ai;if('coord' in r)COORD=!!r.coord;if('weekly' in r)WEEKLY=!!r.weekly;if(r.email)TE.email=r.email}
@@ -869,6 +922,8 @@ function renderT(){
  if(T.v==='report')return renderReport();
  if(T.v==='coord')return renderCoord();
  if(T.v==='tpl')return renderTpl();
+ if(T.v==='live')return renderLiveT();
+ if(T.v==='utp')return renderUTP();
  if(T.v==='help')return renderHelp();
  if(T.v==='aviso')return renderAviso();
  if(T.v==='qr')return renderQR();
@@ -879,7 +934,7 @@ function renderT(){
  <h3 style="margin-top:12px;font-size:22px">${esc(e.title)}</h3><p style="margin:0 0 8px">${esc(e.course)}${e.sec?' '+esc(e.sec):''} · ${COUNTS[e.id]||0} respuestas${e.oa?`<br><span class="note">${esc(e.oa)}</span>`:''}${e.shared?'<br><span class="note">Compartida en el banco</span>':''}${e.openAt||e.closeAt?`<br><span class="note">${e.openAt?'Abre '+fdt(e.openAt):''}${e.openAt&&e.closeAt?' · ':''}${e.closeAt?'Cierra '+fdt(e.closeAt):''}</span>`:''}</p>
  <div class="row" style="margin-bottom:12px">${SKS.filter(k=>e.skills?.[k]).map(k=>skChip(k)).join('')}</div>
  <div class="row"><button class="btn small" data-act="res" data-id="${esc(e.id)}">Resultados</button><button class="btn2 small" data-act="edit" data-id="${esc(e.id)}">Editar</button>
- <button class="btn2 small" data-act="prev" data-id="${esc(e.id)}">Probar</button><button class="btn2 small" data-act="proj" data-id="${esc(e.id)}" title="Practicar todos juntos con el data, en letra grande">Proyectar</button><button class="btn2 small" data-act="qr" data-id="${esc(e.id)}">Afiche QR</button><button class="btn2 small" data-act="print" data-id="${esc(e.id)}">Imprimir</button><button class="btn2 small" data-act="dup" data-id="${esc(e.id)}" title="Copia para otro curso o sección">Duplicar</button><button class="btn2 small" data-act="toggle" data-id="${esc(e.id)}">${e.open?'Cerrar':'Abrir'}</button>
+ <button class="btn2 small" data-act="prev" data-id="${esc(e.id)}">Probar</button><button class="btn3 small" data-act="live" data-id="${esc(e.id)}" title="Juego tipo Kahoot: el curso responde desde sus equipos">Jugar en vivo</button><button class="btn2 small" data-act="proj" data-id="${esc(e.id)}" title="Practicar todos juntos con el data, en letra grande">Proyectar</button><button class="btn2 small" data-act="qr" data-id="${esc(e.id)}">Afiche QR</button><button class="btn2 small" data-act="print" data-id="${esc(e.id)}">Imprimir</button><button class="btn2 small" data-act="dup" data-id="${esc(e.id)}" title="Copia para otro curso o sección">Duplicar</button><button class="btn2 small" data-act="toggle" data-id="${esc(e.id)}">${e.open?'Cerrar':'Abrir'}</button>
  <button class="btn2 small" data-act="del" data-id="${esc(e.id)}">${T.del===e.id?'¿Seguro? Eliminar':'Eliminar'}</button></div></article>`).join('')}</div>`}
  <div class="card" style="margin-top:24px"><h3>Privacidad</h3><p class="note">La app guarda en tu Drive nombres, respuestas y grabaciones de voz de estudiantes. Informa a los apoderados antes de usarla y borra los audios cuando ya no los necesites (botón “Borrar audios” en Resultados).</p><div class="row"><button class="btn2 small" data-act="consent">Copiar aviso para apoderados</button><button class="btn2 small" data-act="tview" data-k="aviso">Imprimir aviso para apoderados</button><button class="btn2 small" data-act="weekly" aria-pressed="${WEEKLY}">Resumen semanal por correo: ${WEEKLY?'activado':'desactivado'}</button></div></div>
  <p class="note" style="margin-top:18px">Los estudiantes entran con el link de la app, sin cuenta, y escriben el código de la evaluación.</p></div></section>`;
@@ -940,11 +995,11 @@ function renderRes(){const ev=EVALS.find(e=>e.id===T.id);if(!ev){T.v='list';retu
 const RUB=[['p','Pronunciación'],['f','Fluidez'],['v','Vocabulario']];
 function detHTML(r){
  const quick=(a,i)=>`<div class="row sc">${[0,1,2].map(s=>`<button class="btn2 small" aria-pressed="${a.score===s}" data-act="setsc" data-id="${esc(r.id)}" data-i="${i}" data-s="${s}">${s}</button>`).join('')}</div>`;
- return`<div class="card" id="det" style="margin-top:22px"><div class="row" style="justify-content:space-between"><h2>${esc(r.student)}</h2><div class="row"><button class="btn2 small" data-act="report" data-id="${esc(r.id)}">Informe para apoderados</button>${AIOK&&(r.items||[]).some(a=>a.sk==='writing'&&a.max===2&&a.given)?`<button class="btn3 small" data-act="aiw" data-id="${esc(r.id)}">Sugerir puntaje de writing con IA</button>`:''}<button class="btn2 small" data-act="rdel" data-id="${esc(r.id)}">${T.rdel===r.id?'¿Seguro? Borrar':'Borrar respuesta'}</button><button class="btn2 small" data-act="close">Cerrar</button></div></div>
+ return`<div class="card" id="det" style="margin-top:22px"><div class="row" style="justify-content:space-between"><h2>${esc(r.student)}</h2><div class="row"><button class="btn2 small" data-act="report" data-id="${esc(r.id)}">Informe para apoderados</button>${AIOK&&(r.items||[]).some(a=>a.sk==='speaking'&&a.au)?`<button class="btn3 small" data-act="ssug" data-id="${esc(r.id)}">Revisar speaking con IA</button>`:''}${AIOK&&(r.items||[]).some(a=>a.sk==='writing'&&a.max===2&&a.given)?`<button class="btn3 small" data-act="aiw" data-id="${esc(r.id)}">Sugerir puntaje de writing con IA</button>`:''}<button class="btn2 small" data-act="rdel" data-id="${esc(r.id)}">${T.rdel===r.id?'¿Seguro? Borrar':'Borrar respuesta'}</button><button class="btn2 small" data-act="close">Cerrar</button></div></div>
  <div class="scroll"><table class="stack"><thead><tr><th>Habilidad</th><th>Pregunta</th><th>Respuesta</th><th>Puntaje</th></tr></thead><tbody>
  ${(r.items||[]).map((a,i)=>`<tr><td>${SK[a.sk]||esc(a.sk)}</td><td>${esc(a.q)}${a.right&&a.sk!=='speaking'?`<br><span class="note">Correcta: ${esc(a.right)}</span>`:''}</td>
  <td>${a.sk==='speaking'?`${a.tr?'“'+esc(a.tr)+'”':'<span class="note">Sin texto del micrófono</span>'}${a.au?`<div class="row" style="margin-top:6px"><button class="btn2 small" data-act="au" data-f="${esc(a.au)}">${SPK} Escuchar</button><a class="note" href="https://drive.google.com/file/d/${esc(a.au)}/view" target="_blank" rel="noopener">Ver en Drive</a></div>`:''}`:a.sk==='writing'&&a.max===2?`<div class="wans">${esc(a.given)||'<span class="note">Sin respuesta</span>'}</div>`:esc(a.given)}</td>
- <td>${a.sk==='speaking'?`<div class="rub">${RUB.map(([c,l])=>`<label>${l} <select data-rub="${c}" data-id="${esc(r.id)}" data-i="${i}"><option value="">–</option>${[0,1,2].map(v=>`<option ${a.rub&&a.rub[c]===v?'selected':''}>${v}</option>`).join('')}</select></label>`).join('')}</div><p class="note" style="margin:6px 0 2px">o puntaje directo:</p>${quick(a,i)}${a.score==null?'<span class="no">Por puntuar</span>':''}`
+ <td>${a.sk==='speaking'?`<div class="rub">${RUB.map(([c,l])=>`<label>${l} <select data-rub="${c}" data-id="${esc(r.id)}" data-i="${i}"><option value="">–</option>${[0,1,2].map(v=>`<option ${a.rub&&a.rub[c]===v?'selected':''}>${v}</option>`).join('')}</select></label>`).join('')}</div><p class="note" style="margin:6px 0 2px">o puntaje directo:</p>${quick(a,i)}${a.score==null?'<span class="no">Por puntuar</span>':''}${ssugHTML(r,i)}`
   :a.sk==='writing'&&a.max===2?`${quick(a,i)}${a.score==null?'<span class="no">Por puntuar</span>':''}${(T.sugg?.[r.id]||{})[i]?`<div class="aisug">IA sugiere <b>${T.sugg[r.id][i].score}</b>: ${esc(T.sugg[r.id][i].comment)} <button class="btn2 small" data-act="setsc" data-id="${esc(r.id)}" data-i="${i}" data-s="${T.sugg[r.id][i].score}">Aceptar</button></div>`:''}`:a.score?'<span class="ok">Correcta</span>':'<span class="no">Incorrecta</span>'}</td></tr>`).join('')}
  </tbody></table></div><p class="note">Speaking: puntúa pronunciación, fluidez y vocabulario (0 a 2); el puntaje es el promedio. Writing: 2 = logrado, 1 = parcial, 0 = no logrado.</p></div>`}
 function csv(ev){const rs=RES.filter(r=>r.evalId===ev.id).sort((a,b)=>String(a.student).localeCompare(String(b.student))),ks=SKS.filter(k=>ev.skills?.[k]);
@@ -1279,7 +1334,7 @@ function openReport(){openDlg(`<h2 id="dlgT">¿Algo no funciona o tienes una ide
  <label class="l" for="rp_e">Tu correo <span class="note">(opcional, para responderte)</span></label><input class="f" id="rp_e" type="email" autocomplete="email" value="${esc(TE?.email||'')}">
  <p class="err" id="rp_err"></p><p class="row"><button class="btn" data-dlg="rsend">Enviar</button><button class="btn2" data-dlg="close">Cancelar</button></p>`)}
 /* Accesibilidad */
-let A11Y={size:0,font:false,contrast:false,calm:false,slow:false};window.A11Y=A11Y;try{A11Y={...A11Y,...JSON.parse(LS.get('ec_a11y')||'{}')};window.A11Y=A11Y}catch(e){}
+let A11Y={size:0,font:false,contrast:false,calm:false,slow:false,sup:false,autoIns:false};window.A11Y=A11Y;try{A11Y={...A11Y,...JSON.parse(LS.get('ec_a11y')||'{}')};window.A11Y=A11Y}catch(e){}
 function applyA11y(){const h=document.documentElement;h.classList.toggle('a-s1',A11Y.size===1);h.classList.toggle('a-s2',A11Y.size===2);h.classList.toggle('a-font',!!A11Y.font);h.classList.toggle('a-contrast',!!A11Y.contrast);h.classList.toggle('a-calm',!!A11Y.calm);
  if(A11Y.font&&!$('#fontA')){const l=document.createElement('link');l.id='fontA';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap';document.head.appendChild(l)}}
 function a11yHTML(){const o=(k,v,t)=>`<button class="btn2 small" data-dlg="a11y" data-k="${k}" data-v="${v}" aria-pressed="${A11Y[k]===v}">${t}</button>`;
@@ -1287,6 +1342,8 @@ function a11yHTML(){const o=(k,v,t)=>`<button class="btn2 small" data-dlg="a11y"
  <label class="l">Letra fácil de leer</label><div class="row">${o('font',false,'No')}${o('font',true,'Sí')}</div>
  <label class="l">Más contraste</label><div class="row">${o('contrast',false,'No')}${o('contrast',true,'Sí')}</div>
  <label class="l">Voz en inglés</label><div class="row">${o('slow',false,'Normal')}${o('slow',true,'Más lenta')}</div><button class="link" data-dlg="vtest">Probar la voz</button>
+ <label class="l">Modo apoyo (CEA / PIE) en la práctica</label><div class="row">${o('sup',false,'No')}${o('sup',true,'Sí')}</div><p class="note" style="margin:4px 0 0">Dos alternativas por pregunta y textos que se pueden escuchar.</p>
+ <label class="l">Leer las instrucciones en voz alta (español)</label><div class="row">${o('autoIns',false,'No')}${o('autoIns',true,'Sí')}</div>
  <label class="l">Sin animaciones</label><div class="row">${o('calm',false,'No')}${o('calm',true,'Sí')}</div>
  <p class="row" style="margin-top:20px"><button class="btn" data-dlg="close">Listo</button></p>`}
 /* Pantalla grande para proyectar */
@@ -1320,6 +1377,258 @@ $('#dlg').addEventListener('click',async e=>{const d=$('#dlg');if(e.target===d)r
   catch(x){b.disabled=false;if(/no permitida/i.test(errMsg(x))){er.innerHTML='El envío todavía no está activo. Copia el mensaje y envíaselo a quien administra la app. <button class="link" data-dlg="rcopy">Copiar mensaje</button>'}else er.textContent=errMsg(x)}return}
  if(a==='rcopy'){try{await navigator.clipboard.writeText($('#rp_t').value);toast('Mensaje copiado')}catch(x){}}});
 applyA11y();
+/* ---------- Cuentos con audio (estilo Duolingo Stories) ---------- */
+const STORIES=[
+ {id:'cat',t:'The lost cat',e:'🐱',b:['pk','b12'],cast:{M:['Mia','👧'],D:['Mom','👩']},l:[
+  ['M','Mom! Where is my cat?','¡Mamá! ¿Dónde está mi gato?'],['D','Is it under the bed?','¿Está debajo de la cama?'],['M','No. It is not under the bed.','No. No está debajo de la cama.'],
+  {q:'Where is the cat NOT?',ok:'Under the bed',w:['In the box','In the kitchen']},
+  ['D','Is it on the sofa?','¿Está en el sofá?'],['M','No! It is not on the sofa.','¡No! No está en el sofá.'],['D','Look! A big box!','¡Mira! ¡Una caja grande!'],['M','Meow! My cat is in the box!','¡Miau! ¡Mi gato está en la caja!'],
+  {q:'Where is the cat?',ok:'In the box',w:['On the sofa','Under the bed']},
+  ['M','Thank you, Mom! I love my cat.','¡Gracias, mamá! Amo a mi gato.'],{q:'Who helps Mia?',ok:'Her mom',w:['Her dog','Her teacher']}]},
+ {id:'park',t:'Colors at the park',e:'🪁',b:['pk','b12'],cast:{L:['Leo','👦'],A:['Ana','👧']},l:[
+  ['L','Hi Ana! Look at my new ball.','¡Hola Ana! Mira mi pelota nueva.'],['A','Wow! It is red and blue.','¡Guau! Es roja y azul.'],
+  {q:'What colors is the ball?',ok:'Red and blue',w:['Green and yellow','Black and white']},
+  ['L','Do you want to play?','¿Quieres jugar?'],['A','Yes! I have a yellow kite.','¡Sí! Tengo un volantín amarillo.'],['L','Let\'s play in the park!','¡Juguemos en el parque!'],['A','One, two, three... go!','Uno, dos, tres... ¡ya!'],
+  {q:'What does Ana have?',ok:'A yellow kite',w:['A red ball','A blue car']},['L','This is fun!','¡Esto es entretenido!'],
+  {q:'Where do they play?',ok:'In the park',w:['At school','At home']}]},
+ {id:'breakfast',t:'Breakfast time',e:'🥣',b:['b12','b34'],cast:{D:['Dad','👨'],S:['Sofía','👧']},l:[
+  ['D','Good morning, Sofía! Are you hungry?','¡Buenos días, Sofía! ¿Tienes hambre?'],['S','Yes, I am very hungry.','Sí, tengo mucha hambre.'],['D','Do you want eggs or cereal?','¿Quieres huevos o cereal?'],['S','I want cereal with milk, please.','Quiero cereal con leche, por favor.'],
+  {q:'What does Sofía want?',ok:'Cereal with milk',w:['Eggs','Pizza']},
+  ['D','Here you are. Do you want an apple too?','Aquí tienes. ¿Quieres una manzana también?'],['S','No, thank you. I want a banana.','No, gracias. Quiero un plátano.'],
+  {q:'What fruit does Sofía want?',ok:'A banana',w:['An apple','Grapes']},
+  ['D','Hurry up! The school bus is here.','¡Apúrate! Llegó el bus del colegio.'],['S','Bye, Dad! See you later!','¡Chao, papá! ¡Nos vemos!'],
+  {q:'How does Sofía go to school?',ok:'By bus',w:['By car','On foot']}]},
+ {id:'newstudent',t:'The new student',e:'🏫',b:['b34'],cast:{T:['Teacher','👩‍🏫'],E:['Emma','👧'],O:['Tomás','👦']},l:[
+  ['T','Good morning, class. This is Emma. She is a new student.','Buenos días, curso. Ella es Emma. Es una estudiante nueva.'],['E','Hello! I am from London. I am nine years old.','¡Hola! Soy de Londres. Tengo nueve años.'],
+  {q:'Where is Emma from?',ok:'London',w:['Santiago','New York']},
+  ['O','Hi Emma! I am Tomás. Do you like football?','¡Hola Emma! Soy Tomás. ¿Te gusta el fútbol?'],['E','No, I don\'t. I like swimming and drawing.','No. Me gusta nadar y dibujar.'],['O','Me too! I love drawing animals.','¡A mí también! Me encanta dibujar animales.'],
+  {q:'What does Emma like?',ok:'Swimming and drawing',w:['Football','Cooking']},
+  ['T','Tomás, can you sit with Emma, please?','Tomás, ¿puedes sentarte con Emma, por favor?'],['O','Of course! Welcome to our school, Emma.','¡Claro! Bienvenida a nuestro colegio, Emma.'],
+  {q:'How old is Emma?',ok:'Nine',w:['Ten','Eight']}]},
+ {id:'atacama',t:'A trip to the desert',e:'🌵',b:['b56'],cast:{V:['Valentina','👧'],G:['Grandpa','👴']},l:[
+  ['G','Valentina, are you ready for our trip to San Pedro de Atacama?','Valentina, ¿estás lista para nuestro viaje a San Pedro de Atacama?'],['V','Yes! I packed my hat, my sunglasses and a jacket.','¡Sí! Empaqué mi gorro, mis lentes de sol y una chaqueta.'],
+  ['G','Good idea. The desert is hot in the day, but very cold at night.','Buena idea. El desierto es caluroso de día, pero muy frío de noche.'],
+  {q:'Why does Valentina need a jacket?',ok:'It is cold at night',w:['It rains a lot','It snows every day']},
+  ['V','What are we going to visit?','¿Qué vamos a visitar?'],['G','First, the Valley of the Moon. Then we are going to see the stars.','Primero, el Valle de la Luna. Después vamos a ver las estrellas.'],['V','The stars? Why?','¿Las estrellas? ¿Por qué?'],
+  ['G','Because the sky in the desert is very clear. There are big telescopes there.','Porque el cielo del desierto es muy despejado. Allí hay grandes telescopios.'],
+  {q:'Why are the stars easy to see?',ok:'The sky is very clear',w:['There are many lights','The city is near']},
+  ['V','Amazing! I can\'t wait!','¡Increíble! ¡No puedo esperar!'],{q:'What will they visit first?',ok:'The Valley of the Moon',w:['A museum','The beach']}]},
+ {id:'recycling',t:'The school project',e:'♻️',b:['b56'],cast:{D:['Diego','👦'],I:['Isidora','👧']},l:[
+  ['D','Isidora, what is our project about?','Isidora, ¿de qué se trata nuestro proyecto?'],['I','It\'s about recycling. We need to make a poster.','Es sobre reciclaje. Tenemos que hacer un afiche.'],['D','OK. What can we recycle at school?','Ok. ¿Qué podemos reciclar en el colegio?'],['I','Paper, plastic bottles and cans.','Papel, botellas plásticas y latas.'],
+  {q:'What is the project about?',ok:'Recycling',w:['Animals','Sports']},
+  ['D','We can put three bins in our classroom: blue, yellow and green.','Podemos poner tres basureros en la sala: azul, amarillo y verde.'],['I','Great idea! Let\'s ask our teacher tomorrow.','¡Buena idea! Preguntémosle a la profesora mañana.'],
+  {q:'How many bins does Diego suggest?',ok:'Three',w:['Two','Four']},
+  ['D','And let\'s draw a big Earth on the poster.','Y dibujemos una Tierra grande en el afiche.'],['I','Yes! I can draw, and you can write the text.','¡Sí! Yo dibujo y tú escribes el texto.'],
+  {q:'Who is going to draw?',ok:'Isidora',w:['Diego','The teacher']}]},
+ {id:'phone',t:'Where is my phone?',e:'📱',b:['b78'],cast:{M:['Matías','👦'],C:['Camila','👧']},l:[
+  ['M','Camila, have you seen my phone? I can\'t find it anywhere.','Camila, ¿has visto mi celular? No lo encuentro por ninguna parte.'],['C','When did you use it last?','¿Cuándo lo usaste por última vez?'],['M','This morning on the bus. I was listening to music.','Esta mañana en la micro. Estaba escuchando música.'],
+  {q:'When did Matías last use his phone?',ok:'This morning on the bus',w:['Last night at home','During lunch']},
+  ['C','Did you check your backpack?','¿Revisaste tu mochila?'],['M','Twice! It isn\'t there.','¡Dos veces! No está ahí.'],['C','Let\'s call it from my phone... Listen! Can you hear that?','Llamémoslo desde mi celular... ¡Escucha! ¿Oyes eso?'],['M','It\'s in my jacket pocket! I\'m so embarrassed.','¡Está en el bolsillo de mi chaqueta! Qué vergüenza.'],
+  {q:'Where was the phone?',ok:'In his jacket pocket',w:['In his backpack','On the bus']},
+  ['C','Don\'t worry. It happens to everyone.','No te preocupes. Le pasa a todo el mundo.'],{q:'How does Matías feel at the end?',ok:'Embarrassed',w:['Angry','Bored']}]},
+ {id:'cafe',t:'A summer job',e:'☕',b:['b78'],cast:{R:['Manager','👩‍💼'],B:['Benja','🧑']},l:[
+  ['R','So, Benjamín, why do you want to work at our café this summer?','Entonces, Benjamín, ¿por qué quieres trabajar en nuestro café este verano?'],['B','I want to save money for a new bike, and I enjoy talking to people.','Quiero ahorrar para una bicicleta nueva y me gusta conversar con la gente.'],
+  {q:'Why does Benja want the job?',ok:'To save money for a bike',w:['To buy a phone','To travel abroad']},
+  ['R','Have you ever worked before?','¿Has trabajado antes?'],['B','Yes, last year I helped at my uncle\'s bakery on weekends.','Sí, el año pasado ayudé en la panadería de mi tío los fines de semana.'],['R','Great. Can you work in the mornings?','Muy bien. ¿Puedes trabajar en las mañanas?'],['B','Yes, but not on Sundays, because I play in a football team.','Sí, pero no los domingos, porque juego en un equipo de fútbol.'],
+  {q:'When can\'t Benja work?',ok:'On Sundays',w:['In the mornings','On Mondays']},
+  ['R','No problem. You can start next Monday.','No hay problema. Puedes empezar el próximo lunes.'],['B','Thank you so much! I won\'t let you down.','¡Muchas gracias! No la voy a defraudar.'],
+  {q:'When will Benja start?',ok:'Next Monday',w:['Tomorrow','Next Sunday']}]}
+];
+const STORY_BANDS={pk:'Nivel 1',b12:'Nivel 1',b34:'Nivel 2',b56:'Nivel 3',b78:'Nivel 4'};
+const storiesFor=b=>STORIES.filter(s=>s.b.includes(b));
+function speakAs(st,sp,text,rate){if(!('speechSynthesis' in window))return;const vs=enVoices(),k=Object.keys(st.cast).indexOf(sp),u=new SpeechSynthesisUtterance(text);
+ u.lang='en-US';if(vs.length)u.voice=vs[0];u.pitch=[1,1.25,.85,1.1][k%4];u.rate=(rate||.9)*(A11Y.slow?.78:1);speechSynthesis.cancel();speechSynthesis.speak(u)}
+function renderStories(){const b=bandOf(PL?.course||S.course||'3° básico'),mine=storiesFor(b),rest=STORIES.filter(s=>!mine.includes(s)),done=pathGet().done;
+ const card=s=>`<button class="stcard" data-act="story" data-k="${s.id}"><span class="ste" aria-hidden="true">${s.e}</span><b>${esc(s.t)}</b><span class="note">${STORY_BANDS[s.b[s.b.length-1]]}${done['story|'+s.id]?' · ✓ leído':''}</span></button>`;
+ app.innerHTML=`<section class="sec"><div class="wrap panel"><span class="chip y">Cuentos</span><h1 style="margin-top:12px">Stories</h1><p>Escucha y lee cuentos cortos. Toca una frase para ver la traducción. Hay preguntas en el camino.</p>
+ <h2>Para tu curso</h2><div class="stgrid">${mine.map(card).join('')||'<p class="note">Elige uno de abajo.</p>'}</div>${rest.length?`<h2 style="margin-top:26px">Otros niveles</h2><div class="stgrid">${rest.map(card).join('')}</div>`:''}
+ <p class="row" style="margin-top:22px"><button class="btn2" data-act="home">Volver</button></p></div></section>`}
+function startStory(id){const st=STORIES.find(s=>s.id===id);if(!st)return;S={step:'story',st,idx:0,tr:{},ans:{},corr:0,from:S?.step==='story'?S.from:(S?.step==='path'||S?.fromPath?'path':'stories'),pathKey:'story|'+id};renderStory();storySpeakCur()}
+function storySpeakCur(){const it=S.st.l[S.idx];if(Array.isArray(it))setTimeout(()=>{if(S?.step==='story'&&S.st.l[S.idx]===it)speakAs(S.st,it[0],it[1])},250)}
+function renderStory(){const st=S.st,L=st.l,cur=L[S.idx],tot=L.length;
+ const line=(it,i)=>{const [sp,en,es]=it,c=st.cast[sp],right=Object.keys(st.cast).indexOf(sp)%2===1;
+  return `<div class="sline ${right?'r':''} ${i===S.idx?'cur':''}"><span class="sav" aria-hidden="true">${c[1]}</span><div class="sbub"><span class="sname">${esc(c[0])}</span>
+  <button class="stext" data-act="stl" data-i="${i}" aria-expanded="${!!S.tr[i]}" title="Toca para ver la traducción">${esc(en)}</button>${S.tr[i]?`<span class="ses">${esc(es)}</span>`:''}</div>
+  <button class="sspk" data-act="ssay" data-i="${i}" aria-label="Escuchar otra vez">${SPK}</button></div>`};
+ let h='';for(let i=0;i<=Math.min(S.idx,tot-1);i++){const it=L[i];
+  if(Array.isArray(it))h+=line(it,i);
+  else{const a=S.ans[i],opts=it.opts||(it.opts=shuffle([it.ok,...it.w]));
+   h+=`<div class="sq ${i===S.idx?'cur':''}"><p class="sqq"><b>${esc(it.q)}</b></p><div class="sqo">${opts.map(o=>`<button class="opt ${a!=null?(o===it.ok?'good':a===o?'bad':''):''}" data-act="sans" data-i="${i}" data-o="${esc(o)}" ${a!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>${a!=null?`<p class="${a===it.ok?'ok':'no'}">${a===it.ok?'✓ ¡Muy bien!':'Era: '+esc(it.ok)}</p>`:''}</div>`}}
+ const isQ=cur&&!Array.isArray(cur),wait=isQ&&S.ans[S.idx]==null,fin=S.idx>=tot;
+ app.innerHTML=`<section class="sec storysec"><div class="wrap panel"><div class="row" style="justify-content:space-between"><span class="chip y">${st.e} ${esc(st.t)}</span><button class="btn2 small" data-act="stexit">Salir</button></div>
+ <div class="bar" style="margin:12px 0 18px"><b style="width:${Math.min(100,S.idx/tot*100)}%"></b></div><div class="story">${h}</div>
+ ${fin?`<div class="card center" style="margin-top:20px"><div class="done" style="font-size:44px">The end!</div><p>Respondiste bien ${S.corr} de ${L.filter(x=>!Array.isArray(x)).length} preguntas.</p><div id="stres">${PL?'<p>Contando tus monedas…</p>':''}</div>
+  <div class="row c"><button class="btn big" data-act="${S.from==='path'?'path':'stories'}">${S.from==='path'?'Seguir en mi camino':'Otro cuento'}</button><button class="btn2" data-act="story" data-k="${st.id}">Leer otra vez</button></div></div>`
+ :`<div class="snext"><button class="btn big" data-act="snext" ${wait?'disabled':''}>${wait?'Responde para seguir':'Continuar'}</button></div>`}</div></section>`;
+ const c=app.querySelector('.cur');if(c&&c.scrollIntoView)c.scrollIntoView({block:'center',behavior:A11Y.calm?'auto':'smooth'})}
+async function finishStory(){const me=S,qn=me.st.l.filter(x=>!Array.isArray(x)).length,pts=Math.min(me.corr*2+2,qn*2+2);pathMark(me.pathKey);xpAdd(pts);
+ if(!PL)return;let html;try{const r=await run('finishPractice',PL.code,pts,me.st.l.length,'',JSON.stringify({add:[],remove:[]}));PL=r.player;chip();html=`<div class="earn">${COIN} +${r.earned}</div>${r.first?`<p>${FLAME} ¡Racha de <b>${PL.streak}</b>!</p>`:''}`}catch(x){html=`<p class="no">${esc(errMsg(x))}</p>`}
+ if(S===me){const el=$('#stres');if(el)el.innerHTML=html}}
+
+/* ---------- Mi camino (estilo Duolingo) y meta diaria ---------- */
+const pathKey_=()=>'ec_path_'+(PL?.code||'anon');
+function pathGet(){try{return {done:{},...JSON.parse(LS.get(pathKey_())||'{}')}}catch(e){return{done:{}}}}
+function pathMark(k){if(!k)return;const p=pathGet();p.done[k]=Date.now();LS.set(pathKey_(),JSON.stringify(p))}
+const dayKey=()=>new Date().toLocaleDateString('en-CA');
+function xpGet(){try{const x=JSON.parse(LS.get('ec_xp')||'{}');return x.day===dayKey()?x.xp:0}catch(e){return 0}}
+function xpAdd(n){if(!n)return;LS.set('ec_xp',JSON.stringify({day:dayKey(),xp:xpGet()+n}))}
+const goalGet=()=>+(LS.get('ec_goal')||20);
+function goalRing(big){const g=goalGet(),x=xpGet(),p=Math.min(1,x/g),r=big?34:24,c=2*Math.PI*r,sz=r*2+12;
+ return `<div class="goal ${big?'big':''}" title="Meta diaria"><svg viewBox="0 0 ${sz} ${sz}" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${p>=1?'#16a34a':'#ff9f1a'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 ${sz/2} ${sz/2})"/></svg>
+ <div><b>${p>=1?'¡Meta cumplida!':'Meta diaria'}</b><span class="note">${Math.min(x,g)} de ${g} puntos hoy</span></div></div>`}
+function pathNodes(){const course=PL?.course||S?.course||'1° básico',b=bandOf(course),ms=PL?.cls?.mission?.topics||[];
+ let tops=topicsFor(b).map(t=>t.id);tops=[...ms.filter(t=>tops.includes(t)),...tops.filter(t=>!ms.includes(t))];
+ const sts=storiesFor(b),nodes=[];
+ tops.forEach((t,u)=>{const L=[{n:'Aprende',ic:'📖',sk:{reading:true,listening:true},per:4},{n:'Habla y escribe',ic:'🎤',sk:{speaking:true,writing:b!=='pk'},per:3},{n:'Repaso',ic:'⭐',sk:{reading:true,listening:true,speaking:true,writing:b!=='pk'},per:2}];
+  nodes.push({unit:u,topic:t,teacher:ms.includes(t),head:true});
+  L.forEach((l,i)=>nodes.push({unit:u,topic:t,k:t+'|'+(i+1),...l}));
+  if(u%2===1&&sts[(u-1)/2])nodes.push({unit:u,story:sts[(u-1)/2],k:'story|'+sts[(u-1)/2].id,n:'Cuento',ic:'📚'})});
+ return{course,b,nodes}}
+function renderPath(){const {course,b,nodes}=pathNodes(),done=pathGet().done;let unlocked=true,curSet=false,col=0;
+ const parts=nodes.map(nd=>{if(nd.head)return `<div class="phead ${nd.teacher?'tch':''}"><span class="chip ${nd.teacher?'c':'y'}">${nd.teacher?'De tu profesora':'Unidad '+(nd.unit+1)}</span><h3>${esc(topicName(nd.topic))}</h3></div>`;
+  const d=!!done[nd.k],open=unlocked;let cls=d?'done':open?'open':'lock';if(!d&&open&&!curSet){cls+=' cur';curSet=true}if(!d)unlocked=false;
+  const off=[0,60,90,60,0,-60,-90,-60][col++%8];
+  return `<div class="pnode" style="--off:${off}px"><button class="pbtn ${cls}" ${cls.includes('lock')?'disabled aria-disabled="true"':''} data-act="pgo" data-k="${esc(nd.k)}" aria-label="${esc(nd.n)}${d?' (completada)':cls.includes('lock')?' (bloqueada)':''}"><span aria-hidden="true">${d?'✓':cls.includes('lock')?'🔒':nd.ic}</span></button><span class="plab">${esc(nd.n)}${cls.includes('cur')?' · ¡Empieza aquí!':''}</span></div>`});
+ const pct=Math.round(nodes.filter(n=>n.k&&done[n.k]).length/nodes.filter(n=>n.k).length*100);
+ app.innerHTML=`<section class="sec"><div class="wrap panel"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><span class="chip y">Mi camino · ${esc(course)}</span><h1 style="margin-top:12px">Paso a paso</h1><p style="margin:0">Completa cada lección para abrir la siguiente. Llevas ${pct}% del camino.</p></div>${goalRing(true)}</div>
+ <div class="card" style="margin:16px 0"><label class="l" style="margin-top:0">Mi meta diaria</label><div class="row">${[10,20,40].map(g=>`<button class="btn2 small" data-act="goal" data-k="${g}" aria-pressed="${goalGet()===g}">${g===10?'Relajada':g===20?'Normal':'Intensa'} · ${g}</button>`).join('')}</div>
+ ${PL?'':'<p class="note" style="margin-bottom:0">Crea tu avatar para guardar monedas y racha. Tu avance del camino se guarda en este equipo.</p>'}${!PL?`<label class="l" for="pa_course">Tu curso</label><select class="f" id="pa_course" style="max-width:280px">${COURSES.map(c=>`<option ${c===course?'selected':''}>${c}</option>`).join('')}</select>`:''}</div>
+ <div class="path">${parts.join('')}</div><p class="row" style="margin-top:22px"><button class="btn2" data-act="home">Volver</button></p></div></section>`;
+ setTimeout(()=>app.querySelector('.pbtn.cur')?.scrollIntoView?.({block:'center'}),60)}
+function pathGo(k){const {course,nodes}=pathNodes(),nd=nodes.find(n=>n.k===k);if(!nd)return;
+ if(nd.story){S={step:'path',course};return startStory(nd.story.id)}
+ startP({course,skills:nd.sk,topics:[nd.topic],per:nd.per,custom:[]},null);S.pathKey=k;S.fromPath=true}
+
+/* ---------- Juego en vivo: estudiantes ---------- */
+const LCOL=[['#e5484d','▲'],['#2f6bff','◆'],['#f5b400','●'],['#16a34a','■']];
+function renderLJoin(){app.innerHTML=`<section class="sec"><div class="wrap panel" style="max-width:560px"><div class="card"><span class="chip c">En vivo</span><h1 style="margin-top:12px">Juego en vivo</h1><p>Escribe el número que aparece en la pantalla de tu profesora.</p>
+ <form id="ljForm"><label class="l" for="lj_c">Número del juego</label><input class="f bigin" id="lj_c" inputmode="numeric" maxlength="6" autocomplete="off" value="${esc(S.code||'')}" style="max-width:260px">
+ <label class="l" for="lj_n">Tu nombre</label><input class="f" id="lj_n" maxlength="30" autocomplete="off" value="${esc(S.name||PL?.name||'')}"><p class="err" id="lj_e"></p>
+ <p class="row"><button class="btn big">Entrar</button><button type="button" class="btn2" data-act="home">Volver</button></p></form></div></div></section>`}
+let LVT=0;
+function liveLoopS(){const tok=++LVT;const tick=async()=>{if(tok!==LVT||mode!=='s'||S?.step!=='live')return;try{const st=await run('liveState',S.code,S.id);if(tok!==LVT||S?.step!=='live')return;st.off=st.now-Date.now();const ch=!S.st||st.phase!==S.st.phase||st.qi!==S.st.qi||st.mine!==S.st.mine;S.st=st;if(ch)renderLive();else liveTimer()}catch(x){if(/terminó|no existe/.test(errMsg(x))){S.st={phase:'gone'};renderLive();return}}
+  setTimeout(tick,1700+Math.random()*600)};tick()}
+function liveTimer(){const el=$('#ltime');if(!el||!S?.st)return;const now=Date.now()+S.st.off;if(now<S.st.start){el.textContent=Math.ceil((S.st.start-now)/1000);return}
+ el.textContent=Math.max(0,Math.ceil((S.st.end-now)/1000));if(S.st.phase==='question'&&$('.lwait')&&now>=S.st.start)renderLive()}
+setInterval(()=>{if(mode==='s'&&S?.step==='live')liveTimer();if(mode==='t'&&T.v==='live')liveTimerT()},250);
+function renderLive(){const st=S.st||{phase:'lobby'},av=PL?avatarSVG(PL.look):'<span class="lbig" aria-hidden="true">🙂</span>';let body;
+ if(st.phase==='lobby')body=`<div class="lav">${av}</div><h1>¡Estás dentro, ${esc(S.name)}!</h1><p style="font-size:20px">Mira la pantalla de tu profesora. El juego empieza pronto.</p>`;
+ else if(st.phase==='question'){const now=Date.now()+(st.off||0);
+  if(now<st.start)body=`<div class="lwait"><p class="lcount" id="ltime">${Math.ceil((st.start-now)/1000)}</p><h1>¡Prepárate!</h1><p>Pregunta ${st.qi+1} de ${st.n}</p></div>`;
+  else if(st.mine||S.sent===st.qi)body=`<h1>¡Respuesta enviada!</h1><p style="font-size:20px">Espera a que todos respondan…</p><p class="lcount" id="ltime"></p>`;
+  else body=`<p class="note" style="margin:0">Pregunta ${st.qi+1} de ${st.n} · <span id="ltime"></span> s</p><div class="lopts">${st.opts.map((o,i)=>`<button class="lopt" style="--lc:${LCOL[i][0]}" data-act="lans" data-i="${i}"><span class="lsh" aria-hidden="true">${LCOL[i][1]}</span><span>${o.pic&&!o.label?picHTML(o.pic):esc(o.label)}</span>${o.pic&&o.label?`<span class="lpic">${picHTML(o.pic)}</span>`:''}</button>`).join('')}</div>`}
+ else if(st.phase==='reveal'){const m=st.me||{};body=`<div class="lres ${m.ok?'yes':'nope'}"><h1>${m.none?'Se acabó el tiempo':m.ok?'¡Correcto!':'Incorrecto'}</h1>${m.ok?`<p class="lpts">+${m.pts}</p>`:`<p style="font-size:20px">Era: <b>${esc(st.okLabel||'')}</b></p>`}<p style="font-size:20px">Vas en el lugar <b>${m.rank}</b> de ${m.of} · ${m.score} puntos</p></div>`;if(m.ok&&S.lastOk!==st.qi){S.lastOk=st.qi;S.okN=(S.okN||0)+1}}
+ else if(st.phase==='end'){const m=st.me||{};body=`<h1>¡Fin del juego!</h1>${podium(st.podium||[])}<p style="font-size:22px">Quedaste en el lugar <b>${m.rank}</b> de ${m.of} con <b>${m.score}</b> puntos.</p><div id="lcoins"></div><p class="row c"><button class="btn big" data-act="home">Terminar</button></p>`;liveCoins()}
+ else body=`<h1>El juego terminó</h1><p class="row c"><button class="btn big" data-act="home">Volver</button></p>`;
+ app.innerHTML=`<section class="hero home live"><div class="wrap"><div class="card livecard center">${body}</div></div><div class="hills" aria-hidden="true"></div></section>`}
+function podium(p){const o=[p[1],p[0],p[2]].map((x,i)=>x?`<div class="pod p${[2,1,3][i]}"><div class="podav">${x.look?avatarSVG(x.look):'<span aria-hidden="true">🙂</span>'}</div><b>${esc(x.name)}</b><span>${x.score}</span><div class="podbar">${[2,1,3][i]}</div></div>`:'<div></div>').join('');return `<div class="podium">${o}</div>`}
+async function liveCoins(){if(!PL||S.coined)return;S.coined=1;const n=S.okN||0;xpAdd(n*2);if(n<1)return;try{const r=await run('finishPractice',PL.code,Math.min(n*2,20),Math.max(3,S.st.n||3),'',JSON.stringify({add:[],remove:[]}));PL=r.player;chip();const el=$('#lcoins');if(el)el.innerHTML=`<div class="earn">${COIN} +${r.earned}</div>`}catch(x){}}
+
+/* ---------- Juego en vivo: profesora ---------- */
+function liveQs(ev,n){const items=shuffle(build({...ev,per:20,skills:{reading:!!ev.skills?.reading,listening:!!ev.skills?.listening}}).filter(i=>i.opts&&i.opts.length>=2));
+ return items.slice(0,n).map(it=>({sk:it.sk,q:it.kind==='mc'?it.q:it.kind==='letter'?'Which letter does it start with?':it.audio?'Listen and choose the picture.':'Read and choose the picture.',
+  passage:it.kind==='mc'?(it.passage||''):(it.show||''),audio:it.audio||null,pic:it.kind==='letter'?it.pic:'',opts:it.opts.map(o=>({label:o.label||'',pic:o.pic??''})),ok:it.opts.findIndex(o=>o.ok)}))}
+function renderLiveT(){const L=T.L;
+ if(!L.code){app.innerHTML=thead('Juego en vivo','Proyecta esta pantalla. Los estudiantes responden desde sus equipos y ven su lugar en el ranking.','list')+`<section class="sec"><div class="wrap"><div class="card" style="max-width:640px">
+  <h2>${esc(L.ev.title)}</h2><p class="note">Se usan las preguntas de reading y listening de esta evaluación. Los puntajes del juego no cuentan para la nota.</p>
+  <label class="l">Tiempo por pregunta</label><div class="row">${[10,20,30].map(s=>`<button class="btn2 small" data-act="lset" data-k="secs" data-v="${s}" aria-pressed="${L.secs===s}">${s} segundos</button>`).join('')}</div>
+  <label class="l">Cantidad de preguntas</label><div class="row">${[5,10,15].map(s=>`<button class="btn2 small" data-act="lset" data-k="n" data-v="${s}" aria-pressed="${L.n===s}">${s}</button>`).join('')}</div>
+  <p class="err" id="lerr"></p><p class="row"><button class="btn big" data-act="lcreate">Crear juego</button><button class="btn2" data-act="tview" data-k="list">Volver</button></p></div></div></section>`;return}
+ const st=L.st||{phase:'lobby',players:[]},url=APP_URL+'?live='+L.code;let body;
+ if(st.phase==='lobby')body=`<div class="lgrid"><div><p class="lbl">Entra a <b>${esc(APP_URL.replace(/^https:\/\//,''))}</b> y toca “Juego en vivo”</p><div class="lcode">${L.code.replace(/(\d{3})(\d{3})/,'$1 $2')}</div><div class="qrbox lqr" id="qrbox"></div></div>
+  <div><h2>${st.players.length} ${st.players.length===1?'jugador':'jugadores'}</h2><div class="lplayers">${st.players.map(p=>`<span class="lpl">${p.look?`<span class="lmini">${avatarSVG(p.look)}</span>`:''}${esc(p.name)}</span>`).join('')||'<p class="note">Esperando estudiantes…</p>'}</div>
+  <p class="row" style="margin-top:20px"><button class="btn big" data-act="lnext" ${st.players.length?'':'disabled'}>Empezar</button><button class="btn2" data-act="lend">Terminar</button></p></div></div>`;
+ else if(st.phase==='question'&&st.q){const q=st.q;body=`<div class="row" style="justify-content:space-between"><span class="chip y">Pregunta ${st.qi+1} de ${st.n}</span><span class="ltimer" id="ltimeT"></span><span class="chip">${st.answered||0} / ${st.players.length} respondieron</span></div>
+  <h1 class="lq">${esc(q.q)}</h1>${q.pic?`<div class="lqpic">${picHTML(q.pic)}</div>`:''}${q.passage?`<div class="passage lpass">${esc(q.passage)}</div>`:''}${q.audio?`<p><button class="play" data-act="lplay">${SPK} Escuchar otra vez</button></p>`:''}
+  <div class="lopts tv">${q.opts.map((o,i)=>`<div class="lopt" style="--lc:${LCOL[i][0]}"><span class="lsh" aria-hidden="true">${LCOL[i][1]}</span><span>${esc(o.label)}</span>${o.pic?`<span class="lpic">${picHTML(o.pic)}</span>`:''}</div>`).join('')}</div>
+  <p class="row" style="margin-top:16px"><button class="btn" data-act="lnext">Mostrar respuesta</button></p>`}
+ else if(st.phase==='reveal'&&st.q){const q=st.q,mx=Math.max(1,...st.counts);body=`<div class="row" style="justify-content:space-between"><span class="chip y">Pregunta ${st.qi+1} de ${st.n}</span></div><h1 class="lq">${esc(q.q)}</h1>
+  <div class="lbars">${q.opts.map((o,i)=>`<div class="lbarc ${i===q.ok?'good':''}"><span class="lbn">${st.counts[i]}</span><div class="lbar" style="height:${8+st.counts[i]/mx*150}px;--lc:${LCOL[i][0]}"></div><span class="lbl2"><span aria-hidden="true">${LCOL[i][1]}</span> ${esc(o.label)} ${i===q.ok?'✓':''}</span></div>`).join('')}</div>
+  <h2 style="margin-top:20px">Ranking</h2>${boardHTML(st.board)}<p class="row" style="margin-top:16px"><button class="btn big" data-act="lnext">${st.qi+1>=st.n?'Ver ganadores':'Siguiente pregunta'}</button><button class="btn2" data-act="lend">Terminar</button></p>`}
+ else if(st.phase==='end')body=`<h1 class="center">¡Ganadores!</h1>${podium((st.board||[]).slice(0,3))}${boardHTML(st.board)}<p class="row c" style="margin-top:18px"><button class="btn big" data-act="tview" data-k="list">Volver a mis evaluaciones</button></p>`;
+ else body='<p>Cargando…</p>';
+ app.innerHTML=`<section class="sec livet"><div class="wrap">${body}</div></section>`;
+ if(st.phase==='lobby')drawQR(url,$('#qrbox'));
+ if(st.phase==='question'&&st.q?.audio&&L.spoken!==st.qi){const now=Date.now()+(st.off||0);if(now>=st.start-200){L.spoken=st.qi;speak(st.q.audio,.9)}}
+ liveTimerT()}
+function boardHTML(b){return b?.length?`<ol class="lboard">${b.slice(0,5).map(p=>`<li><span class="lmini">${p.look?avatarSVG(p.look):''}</span><b>${esc(p.name)}</b><span>${p.score}</span></li>`).join('')}</ol>`:'<p class="note">Nadie ha sumado puntos todavía.</p>'}
+function liveTimerT(){const st=T.L?.st;if(!st||st.phase!=='question')return;const now=Date.now()+(st.off||0),el=$('#ltimeT');
+ if(el)el.textContent=now<st.start?'Empieza en '+Math.ceil((st.start-now)/1000):Math.max(0,Math.ceil((st.end-now)/1000))+' s';
+ if(st.q?.audio&&T.L.spoken!==st.qi&&now>=st.start){T.L.spoken=st.qi;speak(st.q.audio,.9)}}
+async function liveCall(action){const L=T.L;if(L.busy){if(!action)return;while(L.busy)await new Promise(r=>setTimeout(r,80))}L.busy=true;try{const st=await run('liveTeacher',TE.email,TE.pin,L.code,action||'');st.off=st.now-Date.now();const ch=!L.st||st.phase!==L.st.phase||st.qi!==L.st.qi||st.players.length!==L.st.players.length||st.answered!==L.st.answered;L.st=st;if(T.v==='live'&&T.L===L&&ch)renderLiveT()}catch(x){toast(errMsg(x))}L.busy=false}
+function liveLoopT(){const L=T.L,tok=++LVT;const tick=async()=>{if(tok!==LVT||mode!=='t'||T.v!=='live'||T.L!==L||L.st?.phase==='end')return;await liveCall('');
+  const st=L.st;if(st?.phase==='question'){const now=Date.now()+st.off;if((now>st.end+800||(st.players.length&&st.answered>=st.players.length))&&L.auto!==st.qi){L.auto=st.qi;await liveCall('reveal')}}
+  setTimeout(tick,1500)};tick()}
+
+/* ---------- IA para speaking (profesora) ---------- */
+function ssugHTML(r,i){const g=(T.ssug?.[r.id]||{})[i];if(!g)return'';if(g.error)return `<div class="aisug">IA: ${esc(g.error)}</div>`;
+ return `<div class="aisug">IA sugiere · Pronunciación <b>${g.rub.p}</b> · Fluidez <b>${g.rub.f}</b> · Vocabulario <b>${g.rub.v}</b>${g.heard?`<br><span class="note">Entendió: “${esc(g.heard)}”</span>`:''}<br>${esc(g.comment)} <button class="btn2 small" data-act="ssacc" data-id="${esc(r.id)}" data-i="${i}">Aceptar</button></div>`}
+
+/* ---------- Informe de curso para UTP ---------- */
+const notaFromPct=p=>{if(p==null)return null;p/=100;const e=.6,n=p<e?1+3*p/e:4+3*(p-e)/(1-e);return Math.round(Math.min(7,Math.max(1,n))*10)/10};
+const avgOf=a=>{a=a.filter(x=>x!=null&&!isNaN(x));return a.length?a.reduce((s,x)=>s+x,0)/a.length:null};
+function hbars(rows,max,unit){return `<div class="hbars">${rows.map(r=>`<div class="hbrow" title="${esc(r.label)}: ${r.v==null?'sin datos':fmtV(r.v,unit)}"><span class="hbl">${esc(r.label)}</span><div class="hbt"><b style="width:${r.v==null?0:Math.max(1,r.v/max*100)}%;background:${r.c||'#2f6bff'}"></b></div><span class="hbv">${r.v==null?'–':fmtV(r.v,unit)}</span></div>`).join('')}</div>`}
+const fmtV=(v,u)=>u==='nota'?fmtN(v):u==='%'?Math.round(v)+'%':String(Math.round(v));
+const SKC={reading:'#2f6bff',listening:'#ff6b5b',speaking:'#8b5cf6',writing:'#16a34a'};
+function renderUTP(){const d=T.data;let body;
+ if(!d)body='<p>Cargando…</p>';else if(!d.length)body='<div class="card"><p>Aún no hay resultados para armar el informe.</p></div>';else{
+  const courses=[...new Set(d.map(r=>r.course))].sort((a,b)=>COURSES.indexOf(a)-COURSES.indexOf(b));const f=T.course&&courses.includes(T.course)?T.course:courses[0];T.course=f;
+  const rs=d.filter(r=>r.course===f).map(r=>({...r,avg:avgOf(Object.values(r.pct||{})),n:r.nota!=null&&!isNaN(r.nota)?r.nota:notaFromPct(avgOf(Object.values(r.pct||{})))}));
+  const evs={};rs.forEach(r=>{const e=evs[r.evalId]||(evs[r.evalId]={title:r.title,at:r.at,list:[]});e.at=Math.min(e.at,r.at);e.list.push(r)});
+  const evl=Object.values(evs).sort((a,b)=>a.at-b.at);
+  const st={};rs.forEach(r=>{const k=String(r.student).replace(/\s*\(apoyo\)$/,'').trim().toLowerCase();(st[k]||(st[k]={name:String(r.student).replace(/\s*\(apoyo\)$/,'').trim(),list:[]})).list.push(r)});
+  const stl=Object.values(st).map(s=>{s.list.sort((a,b)=>a.at-b.at);s.nota=avgOf(s.list.map(r=>r.n));s.last=s.list[s.list.length-1].n;const sk={};SKS.forEach(k=>sk[k]=avgOf(s.list.map(r=>r.pct?.[k])));s.sk=sk;s.weak=SKS.filter(k=>sk[k]!=null).sort((a,b)=>sk[a]-sk[b])[0];return s});
+  const notas=stl.map(s=>s.nota).filter(x=>x!=null),aprob=notas.length?Math.round(notas.filter(n=>n>=4).length/notas.length*100):null;
+  const risk=stl.filter(s=>(s.nota!=null&&s.nota<4)||(s.last!=null&&s.last<4)).sort((a,b)=>(a.nota??7)-(b.nota??7));
+  const bins=[['1,0–3,9',n=>n<4],['4,0–4,9',n=>n>=4&&n<5],['5,0–5,9',n=>n>=5&&n<6],['6,0–7,0',n=>n>=6]].map(([l,fn])=>({label:l,v:notas.filter(fn).length}));
+  const kpi=(v,l)=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
+  body=`<div class="row noprint" style="margin-bottom:14px;justify-content:space-between"><div class="row"><label for="utp_c"><b>Curso</b></label><select class="f" id="utp_c" style="max-width:240px">${courses.map(c=>`<option ${c===f?'selected':''}>${esc(c)}</option>`).join('')}</select></div><button class="btn small" data-act="doprint">Imprimir o guardar PDF</button></div>
+  <div class="card utp"><div class="utphead"><div><p class="note" style="margin:0">Informe de inglés por curso</p><h2 style="margin:2px 0">${esc(f)}</h2><p class="note" style="margin:0">${new Date().toLocaleDateString('es-CL',{dateStyle:'long'})} · ${evl.length} ${evl.length===1?'evaluación':'evaluaciones'}</p></div>
+   <div class="kpis">${kpi(stl.length,'estudiantes')}${kpi(fmtN(avgOf(notas)),'nota promedio')}${kpi(aprob==null?'–':aprob+'%','aprobación (4,0 o más)')}${kpi(risk.length,'requieren apoyo')}</div></div>
+  <div class="grid2"><div><h3>Logro por habilidad</h3>${hbars(SKS.map(k=>({label:SK[k],v:avgOf(rs.map(r=>r.pct?.[k])),c:SKC[k]})).filter(x=>x.v!=null),100,'%')}</div>
+   <div><h3>Distribución de notas</h3>${hbars(bins.map(x=>({...x,c:'#2f6bff'})),Math.max(1,...bins.map(x=>x.v)),'n')}<p class="note">Número de estudiantes según su nota promedio.</p></div></div>
+  <h3>Evolución por evaluación</h3>${hbars(evl.map(e=>({label:e.title+' · '+new Date(e.at).toLocaleDateString('es-CL'),v:avgOf(e.list.map(r=>r.avg))})),100,'%')}<p class="note">Promedio de logro del curso en cada evaluación, de la más antigua a la más reciente.</p>
+  <h3>Estudiantes que requieren apoyo</h3>${risk.length?`<table class="stack"><thead><tr><th>Estudiante</th><th>Evaluaciones</th><th>Nota promedio</th><th>Última nota</th><th>Habilidad más débil</th></tr></thead><tbody>${risk.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${s.list.length}</td><td class="no">${fmtN(s.nota)}</td><td>${fmtN(s.last)}</td><td>${s.weak?SK[s.weak]+' ('+Math.round(s.sk[s.weak])+'%)':'–'}</td></tr>`).join('')}</tbody></table>`:'<p class="ok">Ningún estudiante con nota promedio o última nota bajo 4,0.</p>'}
+  <h3>Todos los estudiantes</h3><table class="stack"><thead><tr><th>Estudiante</th>${SKS.map(k=>`<th>${SK[k]}</th>`).join('')}<th>Nota</th></tr></thead><tbody>${stl.sort((a,b)=>a.name.localeCompare(b.name,'es')).map(s=>`<tr><td>${esc(s.name)}</td>${SKS.map(k=>`<td class="pct">${s.sk[k]==null?'–':Math.round(s.sk[k])+'%'}</td>`).join('')}<td class="pct ${(s.nota??7)<4?'no':''}">${fmtN(s.nota)}</td></tr>`).join('')}</tbody></table>
+  <p class="note" style="margin-top:14px">Notas con escala de 1,0 a 7,0. La habilidad más débil es la de menor porcentaje promedio del estudiante.</p></div>`}
+ app.innerHTML=thead('Informe de curso','Resumen para UTP: logro por habilidad, notas, evolución y estudiantes que necesitan apoyo.','utp')+`<section class="sec printable"><div class="wrap">${body}</div></section>`}
+
+/* ---------- Enrutamiento y acciones nuevas ---------- */
+const RENDER_S={stories:renderStories,story:renderStory,path:renderPath,ljoin:renderLJoin,live:renderLive};
+Object.assign(EXTRA_ACT,{
+ stories:()=>{S={step:'stories',course:S?.course};render()},
+ story:b=>startStory(b.dataset.k),
+ stl:b=>{const i=+b.dataset.i;S.tr[i]=!S.tr[i];renderStory()},
+ ssay:b=>{const it=S.st.l[+b.dataset.i];speakAs(S.st,it[0],it[1],.8)},
+ sans:b=>{const i=+b.dataset.i,it=S.st.l[i];if(S.ans[i]!=null)return;S.ans[i]=b.dataset.o;if(b.dataset.o===it.ok){S.corr++;if(!A11Y.calm)speak([['','Great!']],1)}renderStory()},
+ snext:()=>{S.idx++;if(S.idx>=S.st.l.length){renderStory();return finishStory()}renderStory();storySpeakCur()},
+ stexit:()=>{window.speechSynthesis?.cancel?.();S={step:S.from==='path'?'path':'stories'};render()},
+ path:()=>{S={step:'path',course:S?.course};render()},
+ pgo:b=>pathGo(b.dataset.k),
+ goal:b=>{LS.set('ec_goal',b.dataset.k);renderPath()},
+ ljoin:()=>{S={step:'ljoin'};render()},
+ lans:async b=>{const st=S.st,i=+b.dataset.i;S.sent=st.qi;app.querySelectorAll('.lopt').forEach(x=>x.disabled=true);try{await run('liveAnswer',S.code,S.id,st.qi,i)}catch(x){toast(errMsg(x))}renderLive()},
+ live:(b,id)=>{const ev=EVALS.find(x=>x.id===id);if(!ev)return;if(!ev.skills?.reading&&!ev.skills?.listening)return toast('El juego usa preguntas de reading o listening. Actívalas en la evaluación.');T={v:'live',L:{ev,secs:20,n:10}};renderT();window.scrollTo(0,0)},
+ lset:b=>{T.L[b.dataset.k]=+b.dataset.v;renderLiveT()},
+ lcreate:async b=>{const L=T.L,qs=liveQs(L.ev,L.n);if(!qs.length){$('#lerr').textContent='Esta evaluación no tiene preguntas de alternativas.';return}b.disabled=true;$('#lerr').textContent='Creando…';
+  try{const r=await run('liveCreate',TE.email,TE.pin,JSON.stringify({title:L.ev.title,secs:L.secs,qs}));L.code=r.code;L.st=null;renderLiveT();liveLoopT()}catch(x){b.disabled=false;$('#lerr').textContent=/no permitida/i.test(errMsg(x))?'El juego en vivo se activa cuando se publique la nueva versión del servidor (ver la guía).':errMsg(x)}},
+ lnext:async()=>{const L=T.L;L.auto=null;await liveCall('next')},
+ lend:async()=>{await liveCall('end');renderLiveT()},
+ lplay:()=>{const q=T.L.st?.q;if(q?.audio)speak(q.audio,.85)},
+ ssug:async(b,id)=>{b.disabled=true;b.textContent='Escuchando los audios…';try{const out=await run('suggestSpeaking',TE.email,TE.pin,id);T.ssug=T.ssug||{};T.ssug[id]={};out.forEach(x=>T.ssug[id][x.i]=x);renderRes()}catch(x){toast(errMsg(x));b.disabled=false;b.textContent='Revisar speaking con IA'}},
+ ssacc:async(b,id)=>{const i=+b.dataset.i,g=T.ssug[id][i];b.disabled=true;try{const nr=await run('setScore',TE.email,TE.pin,id,i,null,JSON.stringify(g.rub));RES=RES.map(x=>x.id===nr.id?nr:x);delete T.ssug[id][i];renderRes()}catch(x){toast(errMsg(x));b.disabled=false}}
+});
+app.addEventListener('submit',async e=>{if(e.target.id!=='ljForm')return;e.preventDefault();const c=$('#lj_c').value.replace(/\D/g,''),n=$('#lj_n').value.trim(),er=$('#lj_e');
+ if(c.length!==6){er.textContent='El número tiene 6 cifras.';return}if(n.length<2){er.textContent='Escribe tu nombre.';return}er.textContent='Entrando…';
+ try{const r=await run('liveJoin',c,n,PL?JSON.stringify(PL.look):'');S={step:'live',code:r.code,id:r.id,name:r.name,st:null};renderLive();liveLoopS()}catch(x){er.textContent=/no permitida/i.test(errMsg(x))?'El juego en vivo todavía no está activo.':errMsg(x)}});
+app.addEventListener('change',e=>{const t=e.target;if(mode==='t'&&T.v==='utp'&&t.id==='utp_c'){T.course=t.value;renderUTP()}if(mode==='s'&&S?.step==='path'&&t.id==='pa_course'){S.course=t.value;renderPath()}});
+/* Envolturas: camino, meta diaria, modo apoyo y lectura automática de instrucciones */
+{const _sp=startP;startP=function(cfg,back){_sp(cfg,back);if(A11Y.sup&&S&&!S.sup){S.sup=true;S.items=supTrim(S.items);renderS()}}}
+{const _ss=startS;startS=function(name){_ss(name);if(A11Y.sup&&S&&!S.sup){S.sup=true;S.items=supTrim(S.items);renderS()}}}
+{const _fp=finishP;finishP=async function(){const me=S;if(me?.pathKey)pathMark(me.pathKey);if(!me?.classMode)xpAdd(me?.pts||0);return _fp()}}
+{const _rd=renderPDone;renderPDone=function(){_rd();if(S?.pathKey&&!S.game){const r=app.querySelector('.hero .row.c');r?.insertAdjacentHTML('afterbegin','<button class="btn3 big" data-act="path">Seguir en mi camino</button>')}const h=app.querySelector('.hero .panel');h?.insertAdjacentHTML('beforeend',`<div class="goalwrap">${goalRing()}</div>`)}}
+{const _ri=renderItem;renderItem=function(){_ri();if(A11Y.autoIns&&S?.items?.[S.i]){const it=S.items[S.i],k=S.i;setTimeout(()=>{if(S?.items?.[S.i]===it&&S.i===k)sayES(INS[insKey(it)][1])},350)}}}
+
 /* ---------- App instalable ---------- */
 let instEv=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#instBtn').hidden=false});
@@ -1330,6 +1639,7 @@ if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvo
 render();
 {const qc=(new URLSearchParams(location.search).get('c')||'').trim().toUpperCase();if(/^[A-Z0-9]{4}$/.test(qc))setTimeout(()=>{const i=$('#code');if(i&&mode==='s'&&!S){i.value=qc;$('#codeForm').requestSubmit()}},60)}
 flushQueue();qTimer();
+{const lc=(new URLSearchParams(location.search).get('live')||'').replace(/\D/g,'');if(lc.length===6){S={step:'ljoin',code:lc};render()}}
 const saved=LS.get('ec_player');
 if(saved)run('getPlayer',saved).then(p=>{PL=p;if(mode==='s'&&!S)render();else chip()}).catch(()=>LS.del('ec_player'));
 }
