@@ -184,6 +184,133 @@ a.small.lnk{padding:6px 12px;min-height:36px;border-radius:10px}
 .ailist{display:grid;gap:10px;margin-top:10px}
 .aiitem{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px}
 .aiitem input{width:22px;height:22px;flex:none;margin-top:2px}
+
+/* ===== Capa visual amigable ===== */
+:root{--sky:light-dark(#e6f3ff,#0e1638);--paper:light-dark(#ffffff,#18214a);--shadow:light-dark(#cfdcf7,#060a1f);--soft:light-dark(#f3f7ff,#1f2a5a);
+ --rc:#2f6bff;--lc:#ff6b5b;--sc:#8b5cf6;--wc:#16a34a;--blueD:#1d47c8;--coralD:#d94a3c;--sunD:#e0a800}
+body{background:var(--sky);font-family:Nunito,system-ui,sans-serif}
+.sk-reading{--skc:var(--rc)}.sk-listening{--skc:var(--lc)}.sk-speaking{--skc:var(--sc)}.sk-writing{--skc:var(--wc)}
+/* barra superior */
+.top{background:var(--paper);color:var(--ink);box-shadow:0 3px 0 var(--shadow);position:sticky;top:0;z-index:6}
+.brand{color:var(--blue2);font-size:23px}.brand i{background:var(--blue);border-radius:11px;box-shadow:0 3px 0 var(--blueD)}.brand i::after{background:var(--sun);inset:8px 6px 11px}
+.tab{color:var(--ink);border:2px solid var(--line);background:var(--paper);border-radius:14px}
+.tab[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blueD)}
+.pchip{background:light-dark(#fff6d6,#3a3212);color:var(--ink);box-shadow:0 3px 0 light-dark(#f0d77a,#1d1808)}
+/* portada con cielo */
+.hero{background:var(--sky);color:var(--ink);position:relative;overflow:hidden}
+.hero.home{background:linear-gradient(180deg,light-dark(#bfe3ff,#132063) 0%,light-dark(#e6f3ff,#0e1638) 100%);padding-bottom:70px}
+.hero.home::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+ radial-gradient(ellipse 90px 34px at 12% 18%,#fff9 98%,#0000),radial-gradient(ellipse 60px 26px at 16% 14%,#fffa 98%,#0000),
+ radial-gradient(ellipse 120px 40px at 78% 10%,#fff8 98%,#0000),radial-gradient(ellipse 70px 28px at 83% 7%,#fff9 98%,#0000),
+ radial-gradient(circle 46px at 93% 20%,#ffd23f 96%,#0000)}
+.hills{position:absolute;left:0;right:0;bottom:0;height:90px;pointer-events:none;background:
+ radial-gradient(ellipse 60% 100% at 20% 100%,light-dark(#8fdc9a,#1f5c3a) 98%,#0000),radial-gradient(ellipse 55% 90% at 85% 100%,light-dark(#6fcf86,#194d31) 98%,#0000)}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(36px,6vw,58px);color:light-dark(#14205a,#fff)}.hl{color:var(--blue2)}
+.hero .card,.pcard{background:var(--paper);color:var(--ink);border:0;box-shadow:0 8px 0 var(--shadow),0 18px 40px #1a3a9a14}
+.hero .card .note,.pcard .note{color:var(--mut)}
+.pcard{border-radius:28px}
+.pcard .av.big{border-radius:24px;box-shadow:0 6px 0 var(--shadow)}
+.codeform input{border:3px solid var(--line);color:var(--ink);background:var(--soft);box-shadow:inset 0 3px 0 #0000000d}
+.codeform input:focus{border-color:var(--blue2)}
+.skills4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.sk4{background:var(--paper);border-radius:18px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 5px 0 var(--shadow);font-family:Fredoka,sans-serif;font-size:15px}
+.sk4i{width:44px;height:44px;border-radius:14px;background:var(--skc);color:#fff;display:grid;place-items:center}.sk4i svg{width:26px;height:26px}
+@media(max-width:480px){.skills4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* tarjetas y botones tipo juego */
+.card{background:var(--paper);border:0;border-radius:24px;box-shadow:0 6px 0 var(--shadow),0 14px 30px #1a3a9a0f}
+button.btn,a.btn{background:var(--blue);color:#fff;box-shadow:0 5px 0 var(--blueD);transition:transform .08s,box-shadow .08s,filter .15s}
+.hero .btn{background:var(--blue)}
+button.btn2,a.btn2{background:var(--paper);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);transition:transform .08s,box-shadow .08s}
+button.btn3{background:var(--coral);color:#fff;box-shadow:0 5px 0 var(--coralD);transition:transform .08s,box-shadow .08s}
+button.btn:hover,button.btn3:hover{filter:brightness(1.06)}
+button.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--blueD)}button.btn2:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}button.btn3:active{transform:translateY(4px);box-shadow:0 1px 0 var(--coralD)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.btn2[aria-pressed=true]{box-shadow:0 4px 0 var(--blueD)}
+.big{border-radius:18px}
+.link{color:var(--blue2)}
+/* chips de habilidad */
+.skchip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 8px;border-radius:999px;background:var(--skc);color:#fff;font-weight:800;font-size:14px;box-shadow:0 3px 0 #0002}
+.skchip svg{width:18px;height:18px}
+.chip{box-shadow:0 3px 0 #0002}
+/* preguntas */
+.qsec{background:linear-gradient(180deg,color-mix(in srgb,var(--skc) 14%,var(--sky)) 0,var(--sky) 260px);min-height:calc(100vh - 64px)}
+.qsec .bar{height:16px;background:var(--paper);box-shadow:inset 0 2px 0 #0000000f}.qsec .bar>b{background:var(--skc)}
+.bar{background:var(--soft)}.bar>b{background:linear-gradient(90deg,var(--blue),#6b93ff)}
+.word{font-family:Fredoka,sans-serif;color:light-dark(#14205a,#fff);background:var(--paper);border-radius:22px;padding:14px 20px;box-shadow:0 6px 0 var(--shadow);display:block;width:fit-content;max-width:100%;margin:14px auto}
+.pic,.opt{background:var(--paper);border:3px solid transparent;box-shadow:0 6px 0 var(--shadow);transition:transform .12s,box-shadow .12s,border-color .12s}
+.pic:hover:not(:disabled),.opt:hover:not(:disabled){transform:translateY(-3px);border-color:var(--skc,var(--blue2));box-shadow:0 9px 0 var(--shadow)}
+.pic:active:not(:disabled),.opt:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 var(--shadow)}
+.pic{border-radius:26px;min-height:150px}.opt{border-radius:18px}
+.pic.good,.opt.good{border-color:var(--ok);box-shadow:0 6px 0 light-dark(#9fdcb6,#0b2a1a)}
+.pic.bad,.opt.bad{border-color:var(--coral);box-shadow:0 6px 0 light-dark(#ffc2c4,#3a1215);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.passage{background:var(--paper);border-left:0;border-radius:20px;box-shadow:0 6px 0 var(--shadow);padding:18px 20px;position:relative}
+.passage::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:6px;border-radius:0 6px 6px 0;background:var(--skc,var(--sun))}
+.play{background:var(--coral);box-shadow:0 6px 0 var(--coralD)}.play:active{transform:translateY(4px);box-shadow:0 2px 0 var(--coralD)}
+.mic{background:var(--skc,var(--blue));box-shadow:0 8px 0 #0003,0 0 0 12px color-mix(in srgb,var(--skc,var(--blue)) 18%,transparent)}
+.mic.on{background:var(--coral)}
+.qsec .card.center{box-shadow:0 6px 0 var(--shadow)}
+.tbox{border-top:2px dashed var(--line)}
+/* retroalimentación */
+.fb{position:relative;border:0;background:light-dark(#e9f9ef,#123a26);box-shadow:0 6px 0 light-dark(#bfe9cf,#08200f);border-radius:24px;padding:18px 20px;overflow:visible;animation:pop .35s}
+.fb.nope{background:light-dark(#fff1ef,#3e1a1d);box-shadow:0 6px 0 light-dark(#ffd0cb,#200b0d)}
+.fbrow{display:flex;gap:14px;align-items:flex-start}.fbrow h3{margin:2px 0 4px}
+.fbicon{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff}.fb.nope .fbicon{background:var(--coral)}.fbicon svg{width:30px;height:30px}
+.confetti{position:absolute;left:44px;top:40px;pointer-events:none}
+.confetti i{position:absolute;width:9px;height:9px;border-radius:3px;background:var(--c);animation:burst .8s ease-out forwards;transform:rotate(var(--a)) translateY(0)}
+@keyframes burst{to{transform:rotate(var(--a)) translateY(-70px) rotate(180deg);opacity:0}}
+/* pantallas de cierre y avatar */
+.done{font-family:Fredoka,sans-serif;color:light-dark(#14205a,#fff)}
+.earn{color:light-dark(#9a6a00,#ffd23f)}
+.stat{background:light-dark(#fff6d6,#3a3212);border:0;box-shadow:0 3px 0 light-dark(#f0d77a,#1d1808)}
+.room{background:linear-gradient(160deg,#2f5bea,#5b3fd6);color:#fff}
+.room .btn{background:var(--sun);color:#141a33;box-shadow:0 5px 0 var(--sunD)}
+.room .btn2{background:#ffffff22;color:#fff;border-color:#ffffff55;box-shadow:0 4px 0 #0002}
+.item{background:var(--paper);border:3px solid transparent;box-shadow:0 5px 0 var(--shadow)}.item.on{border-color:var(--blue2)}
+.item .ip svg{border-radius:16px}
+.tabb{background:var(--paper);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.tabb[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blueD)}
+.clbox{background:var(--soft);color:var(--ink)}
+.badge{background:var(--paper);box-shadow:0 4px 0 var(--shadow)}.badge.on{border:0;box-shadow:0 4px 0 #f0d77a}
+.mcard{box-shadow:0 5px 0 var(--blueD);border:0}.mcard.up{box-shadow:0 5px 0 var(--shadow);border:3px solid var(--blue2)}.mcard.ok{box-shadow:0 5px 0 #9fdcb6}
+.tile{box-shadow:0 4px 0 var(--sunD)}.dcard{background:var(--paper);border:0;box-shadow:0 5px 0 var(--shadow);border-radius:22px}
+.names button{background:var(--paper);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);border-radius:16px}
+/* formularios */
+input.f,select.f,textarea.f{border:2px solid var(--line);border-radius:14px;background:var(--paper)}
+input.f:focus,select.f:focus,textarea.f:focus{border-color:var(--blue2);outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--blue2) 20%,transparent)}
+.checks label{background:var(--paper);border:2px solid var(--line);border-radius:14px}
+.checks label:has(input:checked){border-color:var(--blue2);background:color-mix(in srgb,var(--blue2) 8%,var(--paper))}
+/* panel de profesoras: sobrio */
+.hero.thero{background:var(--paper);box-shadow:0 2px 0 var(--shadow)}
+.hero.thero h1{color:var(--ink)}
+.thero a{color:var(--blue2)}
+.tnav .tabb{background:var(--soft);border-color:transparent;color:var(--ink);box-shadow:none}
+.tnav .tabb[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blueD)}
+.evs .card{display:flex;flex-direction:column}
+.code{background:var(--sun);color:#141a33;border-radius:14px;box-shadow:0 4px 0 var(--sunD);font-size:30px}
+.chip.c{background:var(--coral)}
+table th{font-weight:800;text-transform:none}
+tr.click:hover td{background:var(--soft)}
+.sec{padding-top:28px}
+#toast{border-radius:16px;box-shadow:0 6px 0 #0003}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}}
+#toast:not(.on){visibility:hidden}
+.introcard{max-width:640px;margin:8px auto 0;text-align:center;padding:30px 24px}.introcard .row{justify-content:center}.introcard h1{font-size:clamp(34px,5vw,48px)}
+.introav{width:130px;margin:0 auto 8px}.introav svg{border-radius:22px}
+.introsk{display:flex;gap:10px;justify-content:center;margin-bottom:10px}.introsk .sk4i{width:56px;height:56px;border-radius:18px;box-shadow:0 4px 0 #0002}.introsk .sk4i svg{width:32px;height:32px}
+
+.hc .err{min-height:0;margin:8px 0 0}.hc .err:empty{display:none}
+.pcard .av.big{box-shadow:none}
+button.pic:disabled,button.opt:disabled{opacity:1;cursor:default}
+.pic:disabled:not(.good):not(.bad),.opt:disabled:not(.good):not(.bad){opacity:.45}
+@media(max-width:620px){.top .wrap{gap:6px;min-height:58px;flex-wrap:nowrap}.brand{font-size:17px;gap:7px;white-space:nowrap}.brand i{width:26px;height:26px}
+ .tab{padding:7px 10px;font-size:14px;min-height:38px;border-radius:12px}.pchip{padding:3px;gap:0}.pchip>span:not(.mini){display:none}#instBtn{display:none}
+ .hero h1{font-size:34px}.hero.home{padding-bottom:60px}.hg{padding-top:22px!important}}
+@media print{.hero.home::before,.hills{display:none}}
+.brand i{flex:none}
+.hero .wrap:has(.introcard){grid-template-columns:1fr}
+@media(max-width:440px){.brand{font-size:0;gap:0}.brand i{width:34px;height:34px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>
@@ -196,6 +323,12 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const SKS=['reading','listening','speaking','writing'];
 const SK={reading:'Reading',listening:'Listening',speaking:'Speaking',writing:'Writing'};
 const SKES={reading:'Lectura',listening:'Comprensión auditiva',speaking:'Expresión oral',writing:'Escritura'};
+const SKI={
+ reading:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/></svg>',
+ listening:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="13" width="5" height="7" rx="2" fill="currentColor"/><rect x="16" y="13" width="5" height="7" rx="2" fill="currentColor"/></svg>',
+ speaking:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="10.5" r="1.3" fill="currentColor"/><circle cx="12" cy="10.5" r="1.3" fill="currentColor"/><circle cx="16" cy="10.5" r="1.3" fill="currentColor"/></svg>',
+ writing:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'};
+const skChip=(k,extra='')=>`<span class="skchip sk-${k}">${SKI[k]}${SK[k]}${extra}</span>`;
 const COURSES=['Pre-kínder','Kínder','1° básico','2° básico','3° básico','4° básico','5° básico','6° básico','7° básico','8° básico'];
 const bandOf=c=>{const i=COURSES.indexOf(c);return i<2?'pk':i<4?'b12':i<6?'b34':i<8?'b56':'b78'};
 const BANDN={pk:'Pre-kínder y Kínder',b12:'1° y 2° básico',b34:'3° y 4° básico',b56:'5° y 6° básico',b78:'7° y 8° básico'};
@@ -414,9 +547,10 @@ function homeHTML(){
   <div class="row c"><button class="btn big" data-act="pset">Practicar</button><button class="btn2" data-act="me">Vestir mi avatar</button></div><div class="row c" style="margin-top:8px"><button class="btn2 small" data-act="games">Juegos</button><button class="btn2 small" data-act="dict">Diccionario</button></div><p class="note"><button class="link" data-act="plogout">No soy ${esc(PL.name)}</button></p></div>`
  :`<div class="pcard">${avatarSVG({...DEF_LOOK,hat:'party',pet:'cat'},'big')}<h2>Practica y gana monedas</h2><p>Crea tu avatar, practica cada día para mantener tu racha y consigue gorros, lentes, mascotas y más.</p>
   <div class="row c"><button class="btn big" data-act="pnew">Crear mi avatar</button><button class="btn2" data-act="plogin">Ya tengo código</button></div><p class="note"><button class="link" data-act="pset">Practicar sin avatar</button> · <button class="link" data-act="games">Juegos</button> · <button class="link" data-act="dict">Diccionario</button></p></div>`;
- return `<section class="hero"><div class="wrap hg"><div><h1>Hello! Let's practice English.</h1>
+ return `<section class="hero home"><div class="wrap hg"><div><h1>Hello!<br><span class="hl">Let's practice English.</span></h1>
  <div class="card hc"><h2>¿Tienes una evaluación?</h2><p>Escribe el código que te dio tu profesora.</p>
- <form class="codeform" id="codeForm"><label class="sr" for="code">Código</label><input id="code" maxlength="4" autocomplete="off" placeholder="ABCD"><button class="btn big">Entrar</button></form><p class="err" id="err"></p></div></div>${pc}</div></section>`}
+ <form class="codeform" id="codeForm"><label class="sr" for="code">Código</label><input id="code" maxlength="4" autocomplete="off" placeholder="ABCD"><button class="btn big">Entrar</button></form><p class="err" id="err"></p></div>
+ <div class="skills4" aria-hidden="true">${SKS.map(k=>`<div class="sk4 sk-${k}"><span class="sk4i">${SKI[k]}</span><b>${SK[k]}</b></div>`).join('')}</div></div>${pc}</div><div class="hills" aria-hidden="true"></div></section>`}
 function lookEditor(l){const sw=(k,v)=>`<button class="swb" data-act="look" data-k="${k}" data-v="${v}" aria-pressed="${l[k]===v}" aria-label="Color ${v}" style="background:${v}"></button>`;
  return `<label class="l">Piel</label><div class="sw">${SKINS.map(c=>sw('skin',c)).join('')}</div>
  <label class="l">Peinado</label><div class="row">${HAIRS.map(x=>`<button class="btn2 small" data-act="look" data-k="hair" data-v="${x}" aria-pressed="${l.hair===x}">${HAIRN[x]}</button>`).join('')}</div>
@@ -452,11 +586,11 @@ function renderS(){
   ${S.preview?'':`<div class="card" style="margin-top:24px"><h3>¿Quieres practicar antes?</h3><p style="margin-top:0">Practica con los mismos contenidos. No cuenta para la nota y después puedes rendir la evaluación.</p><button class="btn3" data-act="pfirst">Practicar primero</button></div>`}
   <p class="row" style="margin-top:20px"><button class="btn2" data-act="home">Volver</button></p></div></section>`;return}
  if(S.step==='intro'){const c={};S.items.forEach(i=>c[i.sk]=(c[i.sk]||0)+1);
-  app.innerHTML=`<section class="hero"><div class="wrap" style="grid-template-columns:1fr"><div class="panel" style="margin:0">
+  app.innerHTML=`<section class="hero home"><div class="wrap"><div class="card introcard">${PL&&S.practice?`<div class="introav">${avatarSVG(PL.look)}</div>`:`<div class="introsk">${SKS.filter(k=>S.items.some(i=>i.sk===k)).map(k=>`<span class="sk4i sk-${k}">${SKI[k]}</span>`).join('')}</div>`}
   ${S.practice?`<h1>Practice time!</h1><p>${S.items.length} preguntas de práctica. Después de cada una verás si acertaste.${PL?' Cada acierto te da monedas.':''}</p>`:`<h1>Hi, ${esc(S.name)}!</h1><p>Vas a responder ${S.items.length} preguntas. Escucha con atención y hazlo con calma.${c.speaking&&canRec?' En speaking, tu voz se grabará para tu profesora.':''}</p>`}
-  <div class="row" style="margin:14px 0 22px">${SKS.filter(k=>c[k]).map(k=>`<span class="chip">${SK[k]} · ${c[k]}</span>`).join('')}</div>
+  <div class="row" style="margin:14px 0 22px">${SKS.filter(k=>c[k]).map(k=>skChip(k,` · ${c[k]}`)).join('')}</div>
   <button class="btn big" data-act="go">Let's start!</button> ${S.preview?'<span class="chip c">Vista previa: no se guarda</span>':''}
-  <p style="margin-top:22px"><button class="btn2 small" data-act="sup" aria-pressed="${!!S.sup}">Modo apoyo (CEA / PIE): ${S.sup?'activado':'desactivado'}</button></p><p class="note" style="color:#3a4466">Menos alternativas, instrucciones en voz alta en español y textos que se pueden escuchar.</p></div></div></section>`;return}
+  <p style="margin-top:22px"><button class="btn2 small" data-act="sup" aria-pressed="${!!S.sup}">Modo apoyo (CEA / PIE): ${S.sup?'activado':'desactivado'}</button></p><p class="note">Menos alternativas, instrucciones en voz alta en español y textos que se pueden escuchar.</p></div></div><div class="hills" aria-hidden="true"></div></section>`;return}
  if(S.step==='done'&&S.practice)return renderPDone();
  if(S.step==='done'){const sc=calc(S.ans);
   app.innerHTML=`<section class="hero"><div class="wrap" style="grid-template-columns:1fr"><div class="panel center" style="margin:0 auto">
@@ -490,7 +624,7 @@ const insKey=it=>it.kind==='pic'?(it.audio?'pic_l':'pic_r'):it.kind==='mc'?(it.a
 const young=()=>['pk','b12'].includes(bandOf(S.ev.course));
 function renderItem(){
  const it=S.items[S.i],n=S.items.length,same=S.items.filter(x=>x.sk===it.sk),k=same.indexOf(it)+1,micOK=dict||(canRec&&!S.practice),[en,es]=INS[insKey(it)];
- let h=`<section class="sec"><div class="wrap panel"><div class="row" style="justify-content:space-between"><span class="chip">${SK[it.sk]} · ${k}/${same.length}</span>${it.rev?' <span class="chip c">Repaso</span>':''}${S.practice&&PL?`<span class="chip y" id="ptsChip">${COIN} +<b id="pts">${S.pts}</b></span>`:`<span class="note">Pregunta ${S.i+1} de ${n}</span>`}</div>
+ let h=`<section class="sec qsec sk-${it.sk}"><div class="wrap panel"><div class="row" style="justify-content:space-between">${skChip(it.sk,` · ${k}/${same.length}`)}${it.rev?' <span class="chip c">Repaso</span>':''}${S.practice&&PL?`<span class="chip y" id="ptsChip">${COIN} +<b id="pts">${S.pts}</b></span>`:`<span class="note">Pregunta ${S.i+1} de ${n}</span>`}</div>
  <div class="bar" style="margin:12px 0 20px"><b style="width:${S.i/n*100}%"></b></div><h2 style="font-size:26px;margin-bottom:4px">${en}</h2><p style="margin:0 0 12px"><button class="link ines" data-act="ins">${SPK} ${es}</button></p>`;
  if(it.passage)h+=`<div class="passage">${esc(it.passage)}</div>${S.sup?`<p><button class="btn2 small" data-act="readp">${SPK} Escuchar el texto</button></p>`:''}`;
  if(it.audio)h+=`<p><button class="play" data-act="play">${SPK} Listen</button></p><p class="note">Puedes escuchar las veces que necesites.</p>`;
@@ -512,7 +646,7 @@ function renderItem(){
  app.innerHTML=h;S.rec=null;S.pending=null;
  if(young()||S.sup)setTimeout(()=>{if(S&&S.items&&S.items[S.i]===it)sayES(es)},300);
 }
-const fbHTML=(ok,body)=>`<div class="fb ${ok?'yes':'nope'}"><h3>${ok?'Great job!':'Not quite.'}</h3>${body}<p><button class="btn big" data-act="pnext">Next</button></p></div>`;
+const fbHTML=(ok,body)=>`<div class="fb ${ok?'yes':'nope'}">${ok?'<span class="confetti" aria-hidden="true">'+Array.from({length:14},(_,i)=>`<i style="--a:${i*26}deg;--c:${['#2f6bff','#ff6b5b','#ffd23f','#16a34a','#8b5cf6'][i%5]}"></i>`).join('')+'</span>':''}<div class="fbrow"><span class="fbicon">${ok?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>'}</span><div><h3>${ok?'Great job!':'Not quite.'}</h3>${body}</div></div><p><button class="btn big" data-act="pnext">Next</button></p></div>`;
 function describe(it){return it.kind==='pic'?(it.show||it.ref):it.kind==='letter'?'Primera letra de "'+it.word+'"':it.kind==='mc'?it.q:it.kind==='say'?(it.show||'Decir: '+it.target):it.kind==='spell'?'Escribir: '+it.target:it.q}
 function addPts(n){if(!S.practice||!n)return;S.pts+=n;const p=$('#pts');if(p)p.textContent=S.pts;const c=$('#ptsChip');if(c){const f=document.createElement('span');f.className='float';f.textContent='+'+n;c.appendChild(f);setTimeout(()=>f.remove(),900)}}
 function answer(rec){if(S.items[S.i]?.key)rec.key=S.items[S.i].key;S.ans.push(rec);S.i++;if(S.i>=S.items.length)finish();else renderItem()}
@@ -590,7 +724,7 @@ function speakRec(it,score,extra={}){const r=S.rec||{},rec={sk:'speaking',q:desc
 let AIOK=false;
 const fdt=x=>{const m=String(x).match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d:\d\d)/);return m?`${m[3]}/${m[2]} ${m[4]}`:x};
 const tnav=v=>`<div class="row tnav">${[['list','Evaluaciones'],['prog','Estudiantes'],['classes','Clases'],['bank','Banco'],...(COORD?[['coord','Coordinación']]:[])].map(([k,n])=>`<button class="tabb" data-act="tview" data-k="${k}" aria-pressed="${v===k}">${n}</button>`).join('')}</div>`;
-const thead=(title,sub,v)=>`<section class="hero"><div class="wrap" style="grid-template-columns:1fr;padding-top:24px;padding-bottom:22px"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h1 style="font-size:38px">${title}</h1><p style="margin:0">${sub}</p></div><p style="margin:0">${esc(TE.email)} · <button class="link" data-act="tout">Cerrar sesión</button></p></div>${tnav(v)}</div></section>`;
+const thead=(title,sub,v)=>`<section class="hero thero"><div class="wrap" style="grid-template-columns:1fr;padding-top:24px;padding-bottom:22px"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h1 style="font-size:38px">${title}</h1><p style="margin:0">${sub}</p></div><p style="margin:0">${esc(TE.email)} · <button class="link" data-act="tout">Cerrar sesión</button></p></div>${tnav(v)}</div></section>`;
 async function loadView(v){T={v,data:null};renderT();window.scrollTo(0,0);const fn={prog:'getAllResults',classes:'listClasses',bank:'listShared',coord:'getOverview'}[v];if(!fn)return;
  try{const d=await run(fn,TE.email,TE.pin);if(T.v===v){T.data=d;renderT()}}catch(x){toast(errMsg(x));if(T.v===v){T.data=[];renderT()}}}
 let COORD=false,WEEKLY=false;
@@ -624,7 +758,7 @@ function renderT(){
  <section class="sec"><div class="wrap"><p><button class="btn big" data-act="new">Nueva evaluación</button></p>${!evs.length?'<div class="card"><h2>Aún no tienes evaluaciones</h2><p>Toca “Nueva evaluación”, o copia una del Banco.</p></div>':
  `<div class="evs">${evs.map(e=>`<article class="card"><div class="row" style="justify-content:space-between"><span class="code">${esc(e.code)}</span><span class="chip ${e.open?'':'c'}">${e.open?'Abierta':'Cerrada'}</span></div>
  <h3 style="margin-top:12px;font-size:22px">${esc(e.title)}</h3><p style="margin:0 0 8px">${esc(e.course)}${e.sec?' '+esc(e.sec):''} · ${COUNTS[e.id]||0} respuestas${e.oa?`<br><span class="note">${esc(e.oa)}</span>`:''}${e.shared?'<br><span class="note">Compartida en el banco</span>':''}${e.openAt||e.closeAt?`<br><span class="note">${e.openAt?'Abre '+fdt(e.openAt):''}${e.openAt&&e.closeAt?' · ':''}${e.closeAt?'Cierra '+fdt(e.closeAt):''}</span>`:''}</p>
- <div class="row" style="margin-bottom:12px">${SKS.filter(k=>e.skills?.[k]).map(k=>`<span class="chip y">${SK[k]}</span>`).join('')}</div>
+ <div class="row" style="margin-bottom:12px">${SKS.filter(k=>e.skills?.[k]).map(k=>skChip(k)).join('')}</div>
  <div class="row"><button class="btn small" data-act="res" data-id="${esc(e.id)}">Resultados</button><button class="btn2 small" data-act="edit" data-id="${esc(e.id)}">Editar</button>
  <button class="btn2 small" data-act="prev" data-id="${esc(e.id)}">Probar</button><button class="btn2 small" data-act="print" data-id="${esc(e.id)}">Imprimir</button><button class="btn2 small" data-act="toggle" data-id="${esc(e.id)}">${e.open?'Cerrar':'Abrir'}</button>
  <button class="btn2 small" data-act="del" data-id="${esc(e.id)}">${T.del===e.id?'¿Seguro? Eliminar':'Eliminar'}</button></div></article>`).join('')}</div>`}
